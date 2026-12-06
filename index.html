@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>淡江校園綠地｜自然生態精緻插畫版</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Phosphor Icons & Lucide-like icons -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F8FEFE',
+              100: '#E7F8FB',
+              200: '#C9EDF0',
+              500: '#5D9FAA',
+              600: '#4D8B96',
+              700: '#3B6E7C',
+              accent: '#9ED7CB',
+              gold: '#F4A98B'
+            },
+            coastal: { 50:'#F0F7F7', 100:'#DDEFF0', 200:'#BFDEE0', 500:'#4B8F99', 600:'#367784', 700:'#275C70', 800:'#214B5F' 
+            }
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #F5F7F5;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 4px;
+    }
+    .mobile-frame {
+      box-shadow: 0 25px 50px -12px rgba(37, 77, 91, 0.18);
+    }
+    .callout-badge {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+  
+    .campus-art{display:block;width:100%;height:auto;margin:10px 0 13px;border-radius:16px;}
+    .feature-art{display:block;width:76px;height:60px;margin-bottom:5px;}
+    #module-home button.group{position:relative;overflow:hidden;background:linear-gradient(135deg,#fff 52%,#eff7f6);min-height:112px;}
+    #module-home button.group:hover{box-shadow:0 5px 16px #367c891c;transform:translateY(-2px);}
+    #screenScrollable{background:#f5f8f7;}
+    #module-home>div:first-child{background:linear-gradient(125deg,#315e70,#508c97);}
+    #module-home>div:first-child .text-emerald-100{color:#e4f2f2;}
+    #module-home>div:first-child .text-amber-300,#module-home>div:first-child .text-rose-300{color:#ffe2bc;}
+    header{background:#fcfdfb!important;}
+    #viewportFrame{box-shadow:0 18px 46px #315e7026;}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+    
+
+    :root {
+      --ocean-mint: #CFEFE8;
+      --ocean-foam: #F4FEFC;
+      --ocean-sky: #DFF4FF;
+      --ocean-coral: #FFB7A7;
+      --ocean-coral-deep: #F58E82;
+      --ocean-sand: #FFF4E7;
+      --ocean-aqua: #79BFC7;
+      --ocean-deep: #3E7987;
+      --ocean-lagoon: #5EAAB0;
+    }
+    body.ocean-warm-theme {
+      background:
+        radial-gradient(circle at 10% 10%, rgba(255,183,167,0.22), transparent 18%),
+        radial-gradient(circle at 88% 12%, rgba(205,244,255,0.45), transparent 16%),
+        radial-gradient(circle at 12% 78%, rgba(207,239,232,0.45), transparent 16%),
+        radial-gradient(circle at 92% 88%, rgba(255,232,204,0.55), transparent 18%),
+        linear-gradient(180deg, #F9FFFE 0%, #F9FCFF 38%, #FFF9F1 100%);
+      color: #30505B;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body.ocean-warm-theme::before,
+    body.ocean-warm-theme::after {
+      content: '';
+      position: fixed;
+      z-index: 0;
+      pointer-events: none;
+      filter: blur(1px);
+      opacity: .55;
+    }
+    body.ocean-warm-theme::before {
+      width: 320px; height: 320px; left: -120px; top: 200px;
+      background: radial-gradient(circle, rgba(121,191,199,0.25), transparent 62%);
+    }
+    body.ocean-warm-theme::after {
+      width: 300px; height: 300px; right: -100px; top: 520px;
+      background: radial-gradient(circle, rgba(255,183,167,0.24), transparent 62%);
+    }
+    header {
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(236,249,251,0.95)) !important;
+      border-color: rgba(121,191,199,0.25) !important;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px rgba(62,121,135,0.08);
+      position: sticky;
+      z-index: 50;
+    }
+    main { position: relative; z-index: 2; }
+    .ocean-preview-banner {
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(230,248,252,0.96) 48%, rgba(255,244,231,0.95));
+      border: 1px solid rgba(121,191,199,0.24);
+      box-shadow: 0 16px 38px rgba(62,121,135,0.10);
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .ocean-preview-banner::before {
+      content: '';
+      position: absolute;
+      inset: auto -12% -52% -12%;
+      height: 160px;
+      background: radial-gradient(circle at 20% 20%, rgba(255,183,167,0.40), transparent 28%),
+                  radial-gradient(circle at 70% 30%, rgba(121,191,199,0.22), transparent 24%),
+                  linear-gradient(180deg, rgba(121,191,199,0.25), rgba(255,255,255,0));
+      border-radius: 999px;
+      z-index: -1;
+    }
+    .ocean-chip {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(121,191,199,0.24);
+      color: #396775;
+      box-shadow: 0 6px 18px rgba(62,121,135,0.06);
+    }
+    .theme-pill {
+      background: linear-gradient(135deg, rgba(255,183,167,.30), rgba(121,191,199,.22));
+      color: #2F6674;
+      border: 1px solid rgba(121,191,199,0.25);
+    }
+    .ocean-decoration-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ocean-decoration-layer .decor {
+      position: absolute;
+      opacity: 0.92;
+      filter: drop-shadow(0 6px 14px rgba(62,121,135,0.10));
+    }
+    .ocean-decoration-layer .bubble {
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.82), rgba(180,232,239,.30) 60%, rgba(180,232,239,0) 72%);
+      box-shadow: inset 0 0 0 1px rgba(121,191,199,.16);
+    }
+    .ocean-decoration-layer .fish-sway { animation: fishSway 7s ease-in-out infinite; }
+    .ocean-decoration-layer .coral-sway { animation: coralSway 6s ease-in-out infinite; transform-origin: bottom center; }
+    .ocean-decoration-layer .floaty { animation: floaty 8s ease-in-out infinite; }
+    @keyframes fishSway { 0%,100%{ transform: translateY(0) rotate(0deg);} 50%{ transform: translateY(-10px) rotate(-2deg);} }
+    @keyframes coralSway { 0%,100%{ transform: rotate(0deg);} 50%{ transform: rotate(2.8deg);} }
+    @keyframes floaty { 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-12px);} }
+    #screenLabel span:last-child,
+    #screenLabel + span {
+      border-color: rgba(121,191,199,0.25) !important;
+    }
+    #viewportFrame {
+      background: linear-gradient(180deg, #32515A 0%, #27434B 100%) !important;
+      border-color: #355761 !important;
+      box-shadow: 0 24px 60px rgba(62,121,135,0.16), 0 18px 30px rgba(245,142,130,0.12);
+    }
+    #screenBody {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F8FFFF 100%) !important;
+      border-color: rgba(121,191,199,0.18) !important;
+    }
+    #screenScrollable {
+      background: linear-gradient(180deg, #F5FDFF 0%, #FFF7EE 100%) !important;
+    }
+    .screen-module .rounded-3xl,
+    .screen-module .rounded-2xl,
+    .screen-module .rounded-xl,
+    aside .rounded-2xl,
+    aside .rounded-3xl {
+      box-shadow: 0 10px 24px rgba(62,121,135,0.08);
+    }
+    .screen-module .bg-white,
+    aside .bg-white {
+      background-color: rgba(255,255,255,0.93) !important;
+      border-color: rgba(121,191,199,0.16) !important;
+    }
+    .campus-art {
+      border-radius: 22px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,0.35), 0 16px 28px rgba(0,0,0,0.06);
+      overflow: hidden;
+      background: linear-gradient(180deg, #DFF4FF 0%, #FFF4E6 100%);
+    }
+    .cute-sea-divider {
+      height: 20px;
+      background:
+        radial-gradient(circle at 10px -2px, rgba(121,191,199,.95) 12px, transparent 13px) 0 6px/48px 20px repeat-x,
+        radial-gradient(circle at 35px 20px, rgba(255,183,167,.90) 12px, transparent 13px) 0 0/48px 20px repeat-x;
+      opacity: .55;
+    }
+    .feature-badge-soft {
+      background: linear-gradient(135deg, rgba(121,191,199,.14), rgba(255,183,167,.18));
+      border: 1px solid rgba(121,191,199,.20);
+      color: #356978;
+    }
+    .desktop-preview-frame,
+    .mobile-frame { position: relative; z-index: 2; }
+    .ocean-corner-card {
+      position: absolute;
+      inset: auto 18px 18px auto;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid rgba(121,191,199,0.16);
+      border-radius: 18px;
+      padding: 10px 12px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 20px rgba(62,121,135,.10);
+      font-size: 11px;
+      color: #396775;
+    }
+
+body.ocean-warm-theme{background:linear-gradient(150deg,#f0f9fa 0%,#fafdfb 50%,#fbf5eb 100%);color:#294f5c}
+.ocean-preview-banner{background:linear-gradient(115deg,#fffdf8,#eef8f8);border:1px solid #d6e6e4;box-shadow:0 12px 36px #315e7010;}
+.ocean-preview-banner::before{display:none}.garden-kicker{font-size:11px;letter-spacing:.23em;color:#4d7880;font-weight:700;margin-bottom:16px}.garden-title{font-size:clamp(25px,3vw,42px);font-weight:700;letter-spacing:.055em;line-height:1.4;color:#264d5c;margin-bottom:14px}.garden-intro{font-size:14px;line-height:1.9;color:#536f74}.garden-rule{width:52px;height:2px;background:#d5a28e;margin-top:20px}.botanical-hero{width:100%;height:auto;display:block}.garden-decoration .decor{opacity:.85;animation:none;filter:none}.garden-decoration{z-index:0}.campus-art{box-shadow:none;border:1px solid #ffffff70}#module-home>div:first-child{background:linear-gradient(130deg,#315e70,#548c98);}.screen-module .rounded-xl,.screen-module .rounded-2xl{box-shadow:0 4px 14px #315e700c}#module-home button.group{background:linear-gradient(145deg,#fff,#f4faf9);border-color:#dbe9e6}header{box-shadow:0 4px 18px #315e7009!important} @media(max-width:1100px){.garden-decoration{display:none}} @media(max-width:640px){.garden-title{font-size:26px}.garden-intro br{display:none}.garden-kicker{font-size:10px}.ocean-preview-banner{padding:20px}}
+.species-art{display:block;width:100%;height:100%;max-width:100%;flex-shrink:0;pointer-events:none}.species-thumb{display:inline-block;width:36px;height:36px;flex-shrink:0}.species-detail{position:absolute;right:8px;top:4px;width:120px;height:120px;opacity:.95}.campus-pin .species-art{width:25px;height:25px}.campus-pin{position:relative}.campus-pin[data-warning="true"]::after{content:"!";position:absolute;right:-4px;top:-5px;background:#b91c3c;color:white;border:1px solid white;border-radius:50%;width:12px;height:12px;font: bold 10px/11px sans-serif}</style>
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet"/><script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script><style>.campus-map-control{background:white;color:#315e70;border-radius:9px;padding:8px;font-size:11px;font-weight:700;box-shadow:0 2px 8px #315e7026}.campus-pin{width:32px;height:32px;border-radius:50%;border:2px solid white;box-shadow:0 2px 8px #23485455;color:white;font-size:12px;font-weight:bold;cursor:pointer}.maplibregl-ctrl-attrib{font-size:9px!important}.maplibregl-user-location-dot{background:#287bbd!important}</style><script>const speciesIllustrations={"榕樹": "<svg class=\"species-art\" aria-label=\"榕樹植物特徵插畫\" role=\"img\" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><ellipse cx=\"50\" cy=\"90\" fill=\"#b9d7bc\" rx=\"37\" ry=\"4\"></ellipse><g fill=\"none\" stroke=\"#95765a\" stroke-linecap=\"round\"><path d=\"M48 88L49 53M49 70L29 49M50 65L73 45\" stroke-width=\"9\"></path><path d=\"M23 51V87M33 54L32 86M68 51L69 87M79 49L80 85\" stroke-width=\"2.2\"></path><path d=\"M43 88L49 77 57 88\" stroke-width=\"4\"></path></g><path d=\"M9 48Q4 36 17 29Q18 16 35 18Q46 7 60 17Q77 10 85 26Q99 30 94 46Q99 59 80 61Q66 68 53 60Q39 68 25 61Q8 62 9 48Z\" fill=\"#56896a\"></path><g fill=\"#8db58a\"><ellipse cx=\"28\" cy=\"35\" rx=\"15\" ry=\"10\"></ellipse><ellipse cx=\"52\" cy=\"26\" rx=\"17\" ry=\"10\"></ellipse><ellipse cx=\"76\" cy=\"38\" rx=\"14\" ry=\"10\"></ellipse><ellipse cx=\"48\" cy=\"47\" rx=\"19\" ry=\"10\"></ellipse></g><g fill=\"#c4d8a0\"><ellipse cx=\"23\" cy=\"31\" rx=\"5\" ry=\"2\" transform=\"rotate(-25 23 31)\"></ellipse><ellipse cx=\"55\" cy=\"22\" rx=\"6\" ry=\"2\"></ellipse><ellipse cx=\"77\" cy=\"34\" rx=\"5\" ry=\"2\"></ellipse></g></svg>", "大葉桃花心木": "<svg class=\"species-art\" aria-label=\"大葉桃花心木植物特徵插畫\" role=\"img\" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M18 90Q42 51 78 13\" fill=\"none\" stroke=\"#86744e\" stroke-width=\"2.6\"></path><g fill=\"#648c55\" stroke=\"#46734b\" stroke-width=\".6\"><path d=\"M31 70Q4 70 7 43Q25 45 31 70Z\"></path><path d=\"M35 65Q65 69 74 46Q49 43 35 65Z\"></path><path d=\"M44 53Q15 50 19 26Q38 31 44 53Z\"></path><path d=\"M49 47Q76 49 86 29Q65 24 49 47Z\"></path><path d=\"M59 35Q33 31 38 12Q54 17 59 35Z\"></path><path d=\"M65 28Q89 29 95 9Q78 9 65 28Z\"></path></g><g fill=\"none\" stroke=\"#b4c68c\" stroke-width=\".8\"><path d=\"M31 70L12 49M35 65L68 49M44 53L24 31M49 47L80 32M59 35L41 16M65 28L90 13\"></path></g><path d=\"M78 91Q60 84 78 63Q89 61 87 75Q84 86 78 91Z\" fill=\"#bc9564\"></path><path d=\"M78 91L81 72\" fill=\"none\" stroke=\"#87623d\"></path></svg>", "金露花": "<svg class=\"species-art\" aria-label=\"金露花植物特徵插畫\" role=\"img\" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><g fill=\"none\" stroke=\"#6c9060\" stroke-linecap=\"round\" stroke-width=\"2.3\"><path d=\"M22 90Q40 40 52 14M38 62Q66 48 77 29M45 48Q31 38 22 30M53 26Q67 44 68 78\"></path></g><g fill=\"#719b68\"><path d=\"M39 62Q12 65 9 48Q28 43 39 62Z\"></path><path d=\"M43 51Q67 58 77 47Q60 36 43 51Z\"></path><path d=\"M49 34Q28 32 28 17Q43 15 49 34Z\"></path><path d=\"M61 42Q83 41 88 25Q70 25 61 42Z\"></path></g><g fill=\"#e5ad50\" stroke=\"#c58a35\" stroke-width=\".7\"><circle cx=\"68\" cy=\"59\" r=\"5\"></circle><circle cx=\"75\" cy=\"68\" r=\"5\"></circle><circle cx=\"64\" cy=\"70\" r=\"5\"></circle><circle cx=\"69\" cy=\"80\" r=\"5\"></circle><circle cx=\"63\" cy=\"89\" r=\"4\"></circle></g><g transform=\"translate(52 16) scale(0.72)\"><path d=\"M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z\" fill=\"#a28bc9\" stroke=\"#f8efff\" stroke-width=\"1.5\"></path><circle fill=\"#f9e9b4\" r=\"2\"></circle></g><g transform=\"translate(24 30) scale(0.72)\"><path d=\"M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z\" fill=\"#a28bc9\" stroke=\"#f8efff\" stroke-width=\"1.5\"></path><circle fill=\"#f9e9b4\" r=\"2\"></circle></g><g transform=\"translate(34 39) scale(0.66)\"><path d=\"M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z\" fill=\"#a28bc9\" stroke=\"#f8efff\" stroke-width=\"1.5\"></path><circle fill=\"#f9e9b4\" r=\"2\"></circle></g><g transform=\"translate(77 29) scale(0.65)\"><path d=\"M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z\" fill=\"#a28bc9\" stroke=\"#f8efff\" stroke-width=\"1.5\"></path><circle fill=\"#f9e9b4\" r=\"2\"></circle></g><g transform=\"translate(49 29) scale(0.55)\"><path d=\"M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z\" fill=\"#a28bc9\" stroke=\"#f8efff\" stroke-width=\"1.5\"></path><circle fill=\"#f9e9b4\" r=\"2\"></circle></g></svg>", "朱槿": "<svg class=\"species-art\" aria-label=\"朱槿植物特徵插畫\" role=\"img\" viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M40 93Q48 73 56 51\" fill=\"none\" stroke=\"#65895d\" stroke-width=\"3\"></path><path d=\"M43 82L16 67 21 62 15 57 24 55 24 50 35 54 40 51 48 67Z\" fill=\"#769c6e\"></path><path d=\"M47 79L77 65 76 59 85 54 75 52 74 46 62 52 57 49 48 65Z\" fill=\"#508961\"></path><g fill=\"#e88b93\" stroke=\"#c65d71\" stroke-width=\".9\"><path d=\"M50 49C19 49 10 24 28 18C42 10 51 30 50 49Z\"></path><path d=\"M50 49C29 21 48 4 62 14C76 24 62 41 50 49Z\"></path><path d=\"M50 49C65 19 92 25 91 43C90 59 66 61 50 49Z\"></path><path d=\"M50 49C84 49 85 76 69 80C53 84 47 65 50 49Z\"></path><path d=\"M50 49C45 78 20 76 19 60C17 44 38 41 50 49Z\"></path></g><circle cx=\"50\" cy=\"49\" fill=\"#a83f59\" r=\"9\"></circle><path d=\"M50 49Q62 38 79 20\" fill=\"none\" stroke=\"#f3c2a1\" stroke-linecap=\"round\" stroke-width=\"3.5\"></path><g fill=\"#e9bd55\"><circle cx=\"71\" cy=\"28\" r=\"2.5\"></circle><circle cx=\"75\" cy=\"25\" r=\"2.5\"></circle><circle cx=\"78\" cy=\"21\" r=\"2.5\"></circle></g><g fill=\"#bd4e60\"><circle cx=\"80\" cy=\"17\" r=\"2.7\"></circle><circle cx=\"84\" cy=\"20\" r=\"2.5\"></circle><circle cx=\"78\" cy=\"21\" r=\"2.3\"></circle></g></svg>", "大花咸豐草": "<svg class=\"species-art\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"大花咸豐草植物特徵插畫\"><g stroke=\"#62865b\" stroke-width=\"3\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M48 94Q54 55 42 22M52 68L77 47M50 76L24 58\"/></g><g fill=\"#739b68\"><path d=\"M50 76Q23 76 15 53Q39 47 50 76M53 66Q79 70 88 40Q65 42 53 66M48 47Q24 46 23 29Q41 29 48 47\"/></g><g transform=\"translate(42 24)\"><g fill=\"#fffdf1\" stroke=\"#d5d7c4\" stroke-width=\".6\"><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(0)\"/><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(72)\"/><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(144)\"/><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(216)\"/><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(288)\"/></g><circle r=\"8\" fill=\"#d6a641\"/><circle r=\"4\" fill=\"#bc8a31\"/></g><g transform=\"translate(77 47) scale(.66)\"><g fill=\"#fffdf1\"><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(0)\"/><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(72)\"/><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(144)\"/><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(216)\"/><ellipse cy=\"-13\" rx=\"6\" ry=\"12\" transform=\"rotate(288)\"/></g><circle r=\"8\" fill=\"#d6a641\"/></g></svg>", "黑板樹": "<svg class=\"species-art\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 100 100\" role=\"img\" aria-label=\"黑板樹植物特徵插畫\"><path d=\"M48 95L53 15\" stroke=\"#8a7959\" stroke-width=\"4\" fill=\"none\"/><g fill=\"#72956a\" stroke=\"#567e58\" stroke-width=\".7\"><path d=\"M51 44Q26 35 15 12Q40 12 51 44\" transform=\"rotate(0 51 44)\"/><path d=\"M51 44Q26 35 15 12Q40 12 51 44\" transform=\"rotate(60 51 44)\"/><path d=\"M51 44Q26 35 15 12Q40 12 51 44\" transform=\"rotate(120 51 44)\"/><path d=\"M51 44Q26 35 15 12Q40 12 51 44\" transform=\"rotate(180 51 44)\"/><path d=\"M51 44Q26 35 15 12Q40 12 51 44\" transform=\"rotate(240 51 44)\"/><path d=\"M51 44Q26 35 15 12Q40 12 51 44\" transform=\"rotate(300 51 44)\"/></g><g stroke=\"#8b845c\" stroke-width=\"2\" fill=\"none\"><path d=\"M53 46Q67 65 62 94M55 47Q78 66 77 91\"/></g></svg>"};function speciesArt(name){const key=Object.keys(speciesIllustrations).find(k=>String(name).includes(k))||(String(name).includes("正榕")?"榕樹":null);return key?speciesIllustrations[key]:"";}</script><style>
+html,body{margin:0;width:100%;min-width:0;height:100%;} body.ocean-warm-theme{height:100dvh;min-height:0!important;display:flex;flex-direction:column;overflow:hidden;}
+header{flex:0 0 auto;position:relative!important;top:auto!important;} .site-heading{max-width:1600px;margin:auto;padding:18px 24px 12px;} .site-heading h1{font-size:clamp(17px,2vw,25px);line-height:1.4;color:#315e70;}
+.site-tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 24px 12px;border-top:1px solid #dcecee;max-width:100%;} .site-tabs button{flex-shrink:0;font-size:13px;}
+.site-main{position:relative;z-index:2;flex:1 1 0;min-height:0;min-width:0;width:100%;max-width:1600px;margin:0 auto;padding:16px 24px;display:flex;box-sizing:border-box;} .site-ui{display:flex;flex:1;min-width:0;min-height:0;width:100%;} #viewportFrame.site-frame{display:flex;flex:1;min-width:0;min-height:0;width:100%!important;max-width:none!important;padding:0!important;border:1px solid #c3dce0!important;border-radius:18px!important;background:transparent!important;box-shadow:0 8px 30px #315e7012!important;overflow:hidden;} #screenBody.site-screen{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;height:100%!important;width:100%;border:0!important;border-radius:0!important;overflow:hidden;} #screenScrollable{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;} #screenBody > div:not(#screenScrollable):not(#recordModal):not(#detailModal){flex-shrink:0;} #module-map:not(.hidden){height:100%;min-height:0;display:flex;flex-direction:column;} #module-map>div:first-child{flex-shrink:0;} .responsive-map{flex:1 1 0;min-height:280px;} #module-reference{padding:clamp(12px,3vw,30px);max-width:1100px;margin:auto;} #referenceContent{display:grid;gap:16px;} #referenceContent>div{min-width:0;overflow-wrap:anywhere;} #referenceContent .font-mono{white-space:normal;overflow-wrap:anywhere;} #recordModal,#detailModal{overflow-y:auto;} .garden-decoration{opacity:.38;}
+@media(min-width:1100px){#referenceContent{grid-template-columns:1fr 1fr;align-items:start;}}
+@media(max-width:767px){.site-heading{padding:12px 14px 8px;}.site-tabs{padding:6px 10px 8px;gap:4px;}.site-tabs button{font-size:12px;padding:8px 10px;}.site-main{padding:0;}.site-ui{width:100%;}#viewportFrame.site-frame{border:0!important;border-radius:0!important;box-shadow:none!important;} .responsive-map{min-height:230px;} .garden-decoration{display:none!important;}}
+</style></head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col ocean-warm-theme">
+<div aria-hidden="true" class="ocean-decoration-layer garden-decoration"><div class="decor" style="left:0;top:155px;width:130px"><svg viewbox="0 0 180 160" xmlns="http://www.w3.org/2000/svg"><g transform="translate(70 54) scale(1.15)"><path d="M0 0Q-9 35 3 76M0 35Q-24 14 -31 29Q-22 48 0 45M1 53Q20 30 32 43Q25 61 2 65" fill="none" stroke="#729E92" stroke-linecap="round" stroke-width="2.5"></path><path d="M-3 43Q-28 16 -31 29Q-26 45 -3 43M3 63Q26 32 32 43Q27 59 3 63" fill="#9FC6B6"></path><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(300)"></ellipse><circle fill="#E6B975" r="7"></circle><circle fill="#FFF3D8" r="2"></circle></g><g transform="translate(112 83) scale(0.72)"><path d="M0 0Q-9 35 3 76M0 35Q-24 14 -31 29Q-22 48 0 45M1 53Q20 30 32 43Q25 61 2 65" fill="none" stroke="#729E92" stroke-linecap="round" stroke-width="2.5"></path><path d="M-3 43Q-28 16 -31 29Q-26 45 -3 43M3 63Q26 32 32 43Q27 59 3 63" fill="#9FC6B6"></path><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(300)"></ellipse><circle fill="#E6B975" r="7"></circle><circle fill="#FFF3D8" r="2"></circle></g></svg></div><div class="decor" style="right:1%;top:175px;width:110px"><svg viewbox="0 0 180 160" xmlns="http://www.w3.org/2000/svg"><g transform="translate(90 70) scale(1.1) rotate(-12)"><path d="M0 0C-5-30-42-40-43-13C-44 3-25 12-4 10C-39 16-28 42-10 27L0 9C15 41 36 25 23 12L5 7C42 8 49-20 30-30C15-34 4-17 0 0Z" fill="#A4CDD1" stroke="#A98B81" stroke-width="1"></path><path d="M-5 5Q-28-20-34-17M5 4Q20-19 30-22M-3 10L-19 22M4 10L17 23" fill="none" stroke="#FFF7E9" stroke-linecap="round" stroke-width="2"></path><path d="M0-4L0 17M0-4Q-9-20-14-18M0-4Q9-20 14-18" fill="none" stroke="#685C54" stroke-linecap="round" stroke-width="2"></path></g></svg></div><div class="decor" style="left:1%;bottom:45px;width:135px"><svg viewbox="0 0 180 160" xmlns="http://www.w3.org/2000/svg"><g transform="translate(85 75) scale(0.95)"><path d="M-34 13L-69 1L-56 22L-29 26" fill="#917A68"></path><ellipse cx="0" cy="10" fill="#D6C4A8" rx="39" ry="26"></ellipse><ellipse cx="13" cy="17" fill="#F7EADB" rx="27" ry="18"></ellipse><circle cx="28" cy="-10" fill="#AA8266" r="23"></circle><path d="M11-12Q29-4 49-11L48 3Q36 18 17 7Z" fill="#F6EADB"></path><ellipse cx="36" cy="3" fill="#766354" rx="5" ry="6"></ellipse><path d="M-29 1Q-14-15 12-1Q2 21-29 20Z" fill="#947D69"></path><path d="M-22 3L-6 6M-25 10L-10 13" stroke="#DCC7AC" stroke-linecap="round" stroke-width="3"></path><path d="M50-10L61-4L49 0" fill="#B48C58"></path><circle cx="37" cy="-13" fill="#3C3934" r="3.6"></circle><circle cx="38" cy="-14" fill="#fff" r="1"></circle><path d="M-2 32L-3 42L-12 44M12 32L14 42L23 44" fill="none" stroke="#9C785F" stroke-linecap="round" stroke-width="2.5"></path></g></svg></div><div class="decor" style="right:0;bottom:30px;width:155px"><svg viewbox="0 0 180 160" xmlns="http://www.w3.org/2000/svg"><g transform="translate(98 51) scale(1.15)"><path d="M0 0Q-9 35 3 76M0 35Q-24 14 -31 29Q-22 48 0 45M1 53Q20 30 32 43Q25 61 2 65" fill="none" stroke="#729E92" stroke-linecap="round" stroke-width="2.5"></path><path d="M-3 43Q-28 16 -31 29Q-26 45 -3 43M3 63Q26 32 32 43Q27 59 3 63" fill="#9FC6B6"></path><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(300)"></ellipse><circle fill="#E6B975" r="7"></circle><circle fill="#FFF3D8" r="2"></circle></g><g transform="translate(48 82) scale(0.75)"><path d="M0 0Q-9 35 3 76M0 35Q-24 14 -31 29Q-22 48 0 45M1 53Q20 30 32 43Q25 61 2 65" fill="none" stroke="#729E92" stroke-linecap="round" stroke-width="2.5"></path><path d="M-3 43Q-28 16 -31 29Q-26 45 -3 43M3 63Q26 32 32 43Q27 59 3 63" fill="#9FC6B6"></path><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(300)"></ellipse><circle fill="#E6B975" r="7"></circle><circle fill="#FFF3D8" r="2"></circle></g></svg></div></div>
+<!-- 頂部作業資訊與切換列 -->
+<header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+<div class="site-heading"><h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">淡江校園綠地：植物數位調查與智慧互動導覽系統</h1></div>
+<!-- 模組快速切換導覽頁籤 -->
+<div class="site-tabs custom-scrollbar">
+<button class="tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition bg-brand-500 text-white font-semibold" data-target="home" onclick="switchTab('home')">
+        1. 首頁探索入口
+      </button>
+<button class="tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition hover:bg-slate-100" data-target="map" onclick="switchTab('map')">
+        2. 校園植物互動地圖 (含觀察通報)
+      </button>
+<button class="tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition hover:bg-slate-100" data-target="guide" onclick="switchTab('guide')">
+        3. 植物數位圖鑑 (檢索與生態)
+      </button>
+<button class="tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition hover:bg-slate-100 text-emerald-700 font-semibold" data-target="ai" onclick="switchTab('ai')">
+<i class="fa-solid fa-camera-retro mr-1"></i>4. AI 智慧拍照辨識
+      </button>
+<button class="tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition hover:bg-slate-100" data-target="quiz" onclick="switchTab('quiz')">
+        5. 植物辨識互動測驗 (選擇/拖曳)
+      </button>
+<button class="tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition hover:bg-slate-100" data-target="route" onclick="switchTab('route')">
+        6. QR Code 導覽路線與專題介紹
+      </button>
+<button class="tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition hover:bg-slate-100" data-target="reference" onclick="switchTab('reference')">7. 系統資訊與設計說明</button></div>
+</header>
+<!-- 主要內容區 -->
+<main class="site-main">
+
+<!-- 左側 / 主體：UI 畫面模擬器 (可在 Phone Frame 或 Desktop Preview 切換) -->
+<div class="site-ui" id="uiContainerCol">
+<!-- 外框標題與提示 -->
+
+<!-- 手機外殼 (預設手機模式) -->
+<div class="site-frame" id="viewportFrame">
+<!-- 聽筒與鏡頭島 -->
+
+<!-- 螢幕視窗主體 -->
+<div class="site-screen relative" id="screenBody">
+<!-- 手機頂部 Status Bar -->
+
+<!-- APP 頂部 Navbar -->
+<div class="px-4 py-2.5 bg-white border-b border-slate-100 flex items-center justify-between z-20">
+<div class="flex items-center space-x-2">
+<div class="w-7 h-7 rounded-lg bg-brand-500 text-white flex items-center justify-center text-xs shadow-sm">
+<i class="fa-solid fa-tree"></i>
+</div>
+<span class="font-bold text-sm tracking-tight text-slate-900">淡江校園綠地導覽</span>
+</div>
+<div class="flex items-center space-x-2">
+<button class="text-xs bg-emerald-50 text-brand-700 font-medium px-2 py-1 rounded-full border border-emerald-200 hover:bg-emerald-100 flex items-center gap-1" onclick="openRecordModal()" title="快速通報觀察紀錄">
+<i class="fa-solid fa-plus text-[10px]"></i> 記一筆
+              </button>
+</div>
+</div>
+<!-- 滾動內容視窗 (5大模組展示) -->
+<div class="flex-1 overflow-y-auto custom-scrollbar relative bg-slate-50" id="screenScrollable">
+<!-- 模組 1: 首頁 -->
+<section class="screen-module block" id="module-home">
+<!-- Banner 區 -->
+<div class="relative bg-gradient-to-br from-brand-700 via-brand-600 to-coastal-500 text-white p-5 rounded-b-3xl shadow-sm">
+<div class="relative z-10">
+<span class="text-[10px] uppercase font-bold tracking-widest bg-white/20 backdrop-blur-sm px-2 py-0.5 rounded-full inline-block mb-1">
+                    TKU CAMPUS FLORA GUIDE
+                  </span>
+<h2 class="text-xl font-black mb-1">走讀淡江．綠意共學</h2>
+<p class="text-xs text-emerald-100 leading-relaxed mb-4">
+                    結合 GPS 定位與實地調查，解鎖宮燈教室與牧羊草坪的 8 大常見生態植物！
+                  </p>
+<svg aria-label="花朵、蝴蝶與麻雀的自然生態插畫" class="campus-art" role="img" viewbox="0 0 600 185" xmlns="http://www.w3.org/2000/svg"><rect fill="#EAF6F5" height="185" rx="22" width="600"></rect><circle cx="462.0" cy="59.2" fill="#FFF4DC" r="42.550000000000004"></circle><path d="M0 144.3Q168.00000000000003 105.44999999999999 318.0 153.54999999999998T600 133.2V185H0Z" fill="#D2E8DF"></path><path d="M0 168.35Q270.0 144.3 600 170.20000000000002V185H0Z" fill="#F4EDE0"></path><path d="M234.0 159.1Q396.0 123.95 564.0 144.3" fill="none" stroke="#9AAE99" stroke-linecap="round" stroke-width="3"></path><g transform="translate(72.0 99.9) scale(0.75)"><path d="M0 0Q-9 35 3 76M0 35Q-24 14 -31 29Q-22 48 0 45M1 53Q20 30 32 43Q25 61 2 65" fill="none" stroke="#729E92" stroke-linecap="round" stroke-width="2.5"></path><path d="M-3 43Q-28 16 -31 29Q-26 45 -3 43M3 63Q26 32 32 43Q27 59 3 63" fill="#9FC6B6"></path><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-14" fill="#E9A49A" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(300)"></ellipse><circle fill="#E6B975" r="7"></circle><circle fill="#FFF3D8" r="2"></circle></g><g transform="translate(132.0 129.5) scale(0.55)"><path d="M0 0Q-9 35 3 76M0 35Q-24 14 -31 29Q-22 48 0 45M1 53Q20 30 32 43Q25 61 2 65" fill="none" stroke="#729E92" stroke-linecap="round" stroke-width="2.5"></path><path d="M-3 43Q-28 16 -31 29Q-26 45 -3 43M3 63Q26 32 32 43Q27 59 3 63" fill="#9FC6B6"></path><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-14" fill="#F0C987" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(300)"></ellipse><circle fill="#E6B975" r="7"></circle><circle fill="#FFF3D8" r="2"></circle></g><g transform="translate(540.0 109.14999999999999) scale(0.62)"><path d="M0 0Q-9 35 3 76M0 35Q-24 14 -31 29Q-22 48 0 45M1 53Q20 30 32 43Q25 61 2 65" fill="none" stroke="#729E92" stroke-linecap="round" stroke-width="2.5"></path><path d="M-3 43Q-28 16 -31 29Q-26 45 -3 43M3 63Q26 32 32 43Q27 59 3 63" fill="#9FC6B6"></path><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(0)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(60)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(120)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(180)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(240)"></ellipse><ellipse cx="0" cy="-14" fill="#E6B3C0" rx="9" ry="15" stroke="#FFF9F1" stroke-width=".8" transform="rotate(300)"></ellipse><circle fill="#E6B975" r="7"></circle><circle fill="#FFF3D8" r="2"></circle></g><g transform="translate(228.0 44.4) scale(0.55) rotate(-12)"><path d="M0 0C-5-30-42-40-43-13C-44 3-25 12-4 10C-39 16-28 42-10 27L0 9C15 41 36 25 23 12L5 7C42 8 49-20 30-30C15-34 4-17 0 0Z" fill="#E9B39E" stroke="#A98B81" stroke-width="1"></path><path d="M-5 5Q-28-20-34-17M5 4Q20-19 30-22M-3 10L-19 22M4 10L17 23" fill="none" stroke="#FFF7E9" stroke-linecap="round" stroke-width="2"></path><path d="M0-4L0 17M0-4Q-9-20-14-18M0-4Q9-20 14-18" fill="none" stroke="#685C54" stroke-linecap="round" stroke-width="2"></path></g><g transform="translate(510.0 33.3) scale(0.35) rotate(-12)"><path d="M0 0C-5-30-42-40-43-13C-44 3-25 12-4 10C-39 16-28 42-10 27L0 9C15 41 36 25 23 12L5 7C42 8 49-20 30-30C15-34 4-17 0 0Z" fill="#A4CDD1" stroke="#A98B81" stroke-width="1"></path><path d="M-5 5Q-28-20-34-17M5 4Q20-19 30-22M-3 10L-19 22M4 10L17 23" fill="none" stroke="#FFF7E9" stroke-linecap="round" stroke-width="2"></path><path d="M0-4L0 17M0-4Q-9-20-14-18M0-4Q9-20 14-18" fill="none" stroke="#685C54" stroke-linecap="round" stroke-width="2"></path></g><g transform="translate(402.0 105.44999999999999) scale(0.85)"><path d="M-34 13L-69 1L-56 22L-29 26" fill="#917A68"></path><ellipse cx="0" cy="10" fill="#D6C4A8" rx="39" ry="26"></ellipse><ellipse cx="13" cy="17" fill="#F7EADB" rx="27" ry="18"></ellipse><circle cx="28" cy="-10" fill="#AA8266" r="23"></circle><path d="M11-12Q29-4 49-11L48 3Q36 18 17 7Z" fill="#F6EADB"></path><ellipse cx="36" cy="3" fill="#766354" rx="5" ry="6"></ellipse><path d="M-29 1Q-14-15 12-1Q2 21-29 20Z" fill="#947D69"></path><path d="M-22 3L-6 6M-25 10L-10 13" stroke="#DCC7AC" stroke-linecap="round" stroke-width="3"></path><path d="M50-10L61-4L49 0" fill="#B48C58"></path><circle cx="37" cy="-13" fill="#3C3934" r="3.6"></circle><circle cx="38" cy="-14" fill="#fff" r="1"></circle><path d="M-2 32L-3 42L-12 44M12 32L14 42L23 44" fill="none" stroke="#9C785F" stroke-linecap="round" stroke-width="2.5"></path></g></svg><div class="grid grid-cols-3 gap-2 text-center pt-2 border-t border-white/20">
+<div class="bg-white/10 backdrop-blur-sm p-1.5 rounded-xl">
+<div class="text-base font-bold text-amber-300">8+</div>
+<div class="text-[10px] text-emerald-100">精選植物</div>
+</div>
+<div class="bg-white/10 backdrop-blur-sm p-1.5 rounded-xl">
+<div class="text-base font-bold text-sky-300">78%</div>
+<div class="text-[10px] text-emerald-100">步道遮蔭率</div>
+</div>
+<div class="bg-white/10 backdrop-blur-sm p-1.5 rounded-xl">
+<div class="text-base font-bold text-rose-300">2處</div>
+<div class="text-[10px] text-emerald-100">擴張需移除</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 校園微氣候與生態治理分析看板 (回應老師改善建議) -->
+<div class="px-4 pt-4">
+<div class="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs space-y-2.5">
+<div class="flex items-center justify-between">
+<h3 class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+<i class="fa-solid fa-chart-pie text-brand-600"></i> 校園綠地功能與治理分析
+                    </h3>
+<span class="text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">調查應用升級</span>
+</div>
+<!-- 遮蔭覆蓋指標 -->
+<div>
+<div class="flex justify-between text-[10px] mb-1">
+<span class="text-slate-600 font-medium"><i class="fa-solid fa-umbrella-beach text-sky-500"></i> 宮燈大道涼感遮蔭指數 (體感降溫 -3.2°C)</span>
+<span class="font-bold text-sky-700">濃密遮蔭 85%</span>
+</div>
+<div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-sky-500 h-full rounded-full" style="width: 85%"></div>
+</div>
+</div>
+<!-- 強勢物種警戒指標 -->
+<div class="p-2 bg-rose-50 border border-rose-200 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<i class="fa-solid fa-triangle-exclamation text-rose-600 text-xs"></i>
+<div>
+<div class="text-[10px] font-bold text-rose-900">強勢植物擴張警戒：大花咸豐草</div>
+<div class="text-[9px] text-rose-700">牧羊草坪邊坡佔據過大，建議總務處割除</div>
+</div>
+</div>
+<button class="text-[9px] bg-rose-600 text-white px-2 py-1 rounded-lg font-bold whitespace-nowrap hover:bg-rose-700" onclick="switchTab('map')">
+                      查看點位
+                    </button>
+</div>
+</div>
+</div>
+<!-- 快捷入口卡片 -->
+<div class="px-4 py-4">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xs font-bold text-slate-800 uppercase tracking-wider">探索專區</h3>
+<span class="text-[10px] text-brand-600">快速指引</span>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<button class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm text-left hover:border-brand-500 transition group" onclick="switchTab('map')">
+<svg aria-hidden="true" class="feature-art" viewbox="0 0 96 76"><path d="M8 15L35 8 61 16 88 8V61L61 69 35 61 8 69Z" fill="#D1E6DE" stroke="#78A7A4" stroke-width="2"></path><path d="M35 8V61M61 16V69" stroke="#A0C2B8" stroke-width="2"></path><path d="M18 51Q35 22 58 42T79 24" fill="none" stroke="#F9F1DA" stroke-width="7"></path><path d="M58 14C45 14 43 27 58 43 73 27 71 14 58 14Z" fill="#397D90"></path><circle cx="58" cy="25" fill="#fff" r="5"></circle></svg>
+<div class="text-xs font-bold text-slate-800">互動定位地圖</div>
+<div class="text-[10px] text-slate-400 mt-0.5">即時GPS觀察座標</div>
+</button>
+<button class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm text-left hover:border-brand-500 transition group" onclick="switchTab('guide')">
+<svg aria-hidden="true" class="feature-art" viewbox="0 0 96 76"><path d="M12 16Q30 9 48 19Q66 9 84 16V64Q65 58 48 68Q31 58 12 64Z" fill="#FFF9EB" stroke="#83ADB1" stroke-width="2"></path><path d="M48 19V68" stroke="#83ADB1" stroke-width="2"></path><path d="M24 45Q22 23 40 25Q42 43 24 45Z" fill="#72A895"></path><path d="M23 49L35 30" stroke="#467D72" stroke-width="2"></path><path d="M56 31H75M56 40H75M56 49H70" stroke="#A4C4C5" stroke-linecap="round" stroke-width="3"></path></svg>
+<div class="text-xs font-bold text-slate-800">植物數位圖鑑</div>
+<div class="text-[10px] text-slate-400 mt-0.5">檢索科屬與特徵</div>
+</button>
+<button class="bg-white p-3 rounded-2xl border border-emerald-200 bg-emerald-50/30 shadow-sm text-left hover:border-brand-500 transition group" onclick="switchTab('ai')">
+<svg aria-hidden="true" class="feature-art" viewbox="0 0 96 76"><rect fill="#86B5BE" height="43" rx="9" width="72" x="12" y="23"></rect><path d="M28 23L34 14H57L64 23" fill="#518B9A"></path><circle cx="48" cy="44" fill="#F8F4E8" r="16"></circle><path d="M42 50Q37 33 57 33Q58 49 42 50Z" fill="#6DA28C"></path><path d="M40 53L53 37" stroke="#397C73" stroke-width="2"></path><circle cx="74" cy="31" fill="#F5D8A3" r="3"></circle></svg>
+<div class="text-xs font-bold text-brand-800 flex items-center gap-1">
+                      AI 拍照辨識
+                      <span class="text-[9px] bg-brand-500 text-white px-1 rounded">HOT</span>
+</div>
+<div class="text-[10px] text-slate-500 mt-0.5">Gemini 視覺生態比對</div>
+</button>
+<button class="bg-white p-3 rounded-2xl border border-slate-200 shadow-sm text-left hover:border-brand-500 transition group" onclick="switchTab('quiz')">
+<svg aria-hidden="true" class="feature-art" viewbox="0 0 96 76"><rect fill="#F9F3E4" height="62" rx="7" stroke="#A6C3C5" stroke-width="2" width="48" x="16" y="9"></rect><rect fill="#82ADB5" height="10" rx="4" width="24" x="28" y="5"></rect><path d="M25 28l4 4 7-9M25 43l4 4 7-9" fill="none" stroke="#589B89" stroke-width="3"></path><path d="M41 28H55M41 43H55M25 58H54" stroke="#A2C0C4" stroke-linecap="round" stroke-width="3"></path><circle cx="72" cy="53" fill="#E7B681" r="16"></circle><path d="M67 53l4 4 7-9" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="3"></path></svg>
+<div class="text-xs font-bold text-slate-800">植物辨識測驗</div>
+<div class="text-[10px] text-slate-400 mt-0.5">選擇題 &amp; 圖片拖曳</div>
+</button>
+</div>
+</div>
+<!-- 校園推薦觀察焦點 -->
+<div class="px-4 pb-6">
+<div class="flex items-center justify-between mb-2">
+<h3 class="text-xs font-bold text-slate-800">本週校園植物焦點</h3>
+<span class="text-[11px] text-slate-500">已累積 10+ 筆筆錄</span>
+</div>
+<div class="space-y-2">
+<!-- 推薦項目 1 -->
+<div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center space-x-3 cursor-pointer hover:border-brand-300 shadow-xs" onclick="openPlantDetail('榕樹')">
+<div class="w-14 h-14 rounded-lg bg-emerald-100 overflow-hidden flex-shrink-0 flex items-center justify-center text-emerald-800 font-bold text-xs relative">
+<svg aria-label="榕樹植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" fill="#b9d7bc" rx="37" ry="4"></ellipse><g fill="none" stroke="#95765a" stroke-linecap="round"><path d="M48 88L49 53M49 70L29 49M50 65L73 45" stroke-width="9"></path><path d="M23 51V87M33 54L32 86M68 51L69 87M79 49L80 85" stroke-width="2.2"></path><path d="M43 88L49 77 57 88" stroke-width="4"></path></g><path d="M9 48Q4 36 17 29Q18 16 35 18Q46 7 60 17Q77 10 85 26Q99 30 94 46Q99 59 80 61Q66 68 53 60Q39 68 25 61Q8 62 9 48Z" fill="#56896a"></path><g fill="#8db58a"><ellipse cx="28" cy="35" rx="15" ry="10"></ellipse><ellipse cx="52" cy="26" rx="17" ry="10"></ellipse><ellipse cx="76" cy="38" rx="14" ry="10"></ellipse><ellipse cx="48" cy="47" rx="19" ry="10"></ellipse></g><g fill="#c4d8a0"><ellipse cx="23" cy="31" rx="5" ry="2" transform="rotate(-25 23 31)"></ellipse><ellipse cx="55" cy="22" rx="6" ry="2"></ellipse><ellipse cx="77" cy="34" rx="5" ry="2"></ellipse></g></svg>
+<span class="absolute bottom-0 text-[9px] bg-emerald-700/80 text-white w-full text-center py-0.5">喬木</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="text-xs font-bold text-slate-900 truncate">正榕 (Ficus microcarpa)</h4>
+<span class="text-[10px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded">宮燈大道</span>
+</div>
+<p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">氣生根發達，淡江最具歷史意象之指標綠蔭。</p>
+<div class="flex items-center gap-2 mt-1 text-[10px] text-slate-400">
+<span><i class="fa-regular fa-clock"></i> 2026-10 調查</span>
+<span><i class="fa-solid fa-location-dot text-emerald-600"></i> GPS 標記點 #1</span>
+</div>
+</div>
+</div>
+<!-- 推薦項目 2 -->
+<div class="bg-white p-2.5 rounded-xl border border-slate-200 flex items-center space-x-3 cursor-pointer hover:border-brand-300 shadow-xs" onclick="openPlantDetail('大葉桃花心木')">
+<div class="w-14 h-14 rounded-lg bg-amber-100 overflow-hidden flex-shrink-0 flex items-center justify-center text-amber-800 font-bold text-xs relative">
+<svg aria-label="大葉桃花心木植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M18 90Q42 51 78 13" fill="none" stroke="#86744e" stroke-width="2.6"></path><g fill="#648c55" stroke="#46734b" stroke-width=".6"><path d="M31 70Q4 70 7 43Q25 45 31 70Z"></path><path d="M35 65Q65 69 74 46Q49 43 35 65Z"></path><path d="M44 53Q15 50 19 26Q38 31 44 53Z"></path><path d="M49 47Q76 49 86 29Q65 24 49 47Z"></path><path d="M59 35Q33 31 38 12Q54 17 59 35Z"></path><path d="M65 28Q89 29 95 9Q78 9 65 28Z"></path></g><g fill="none" stroke="#b4c68c" stroke-width=".8"><path d="M31 70L12 49M35 65L68 49M44 53L24 31M49 47L80 32M59 35L41 16M65 28L90 13"></path></g><path d="M78 91Q60 84 78 63Q89 61 87 75Q84 86 78 91Z" fill="#bc9564"></path><path d="M78 91L81 72" fill="none" stroke="#87623d"></path></svg>
+<span class="absolute bottom-0 text-[9px] bg-amber-800/80 text-white w-full text-center py-0.5">喬木</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between">
+<h4 class="text-xs font-bold text-slate-900 truncate">大葉桃花心木</h4>
+<span class="text-[10px] bg-emerald-50 text-emerald-700 px-1.5 py-0.5 rounded">牧羊草坪旁</span>
+</div>
+<p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">種子具翅膜如螺旋槳飄落，果實硬挺具特色。</p>
+<div class="flex items-center gap-2 mt-1 text-[10px] text-slate-400">
+<span><i class="fa-solid fa-seedling text-emerald-600"></i> 蒴果期</span>
+<span><i class="fa-solid fa-location-dot text-emerald-600"></i> GPS 標記點 #2</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 觀察紀錄上傳快捷按鈕 -->
+<div class="mt-4 p-3 bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 rounded-2xl flex items-center justify-between">
+<div class="flex items-center gap-2.5">
+<div class="w-8 h-8 rounded-full bg-brand-500 text-white flex items-center justify-center text-sm shadow">
+<i class="fa-solid fa-camera"></i>
+</div>
+<div>
+<div class="text-xs font-bold text-slate-800">協助完善校園資料庫</div>
+<div class="text-[10px] text-slate-500">拍攝植物上傳，審核後納入公開圖鑑</div>
+</div>
+</div>
+<button class="text-xs bg-brand-500 text-white font-semibold px-3 py-1.5 rounded-lg shadow-sm hover:bg-brand-600" onclick="openRecordModal()">
+                    立即通報
+                  </button>
+</div>
+</div>
+</section>
+<!-- 模組 2: 校園植物互動地圖 (Leaflet Mockup) -->
+<section class="screen-module hidden" id="module-map">
+<!-- 地圖控制頂欄 -->
+<div class="p-3 bg-white border-b border-slate-200 sticky top-0 z-10 space-y-2">
+<div class="flex items-center gap-2">
+<div class="relative flex-1">
+<i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+<input class="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-100 rounded-lg focus:outline-none focus:ring-1 focus:ring-brand-500" id="campusMapSearch" oninput="campusFilterSearch(this.value)" placeholder="搜尋植物示意點（例：正榕）" type="text"/>
+</div>
+<button class="p-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-brand-600 text-xs" onclick="locateUserMock()" title="定位當前位置">
+<i class="fa-solid fa-crosshairs"></i>
+</button>
+</div>
+<!-- 分類篩選 Tag (新增遮蔭與警戒篩選) -->
+<div class="flex gap-1.5 overflow-x-auto pb-1 text-[11px] custom-scrollbar">
+<span class="map-layer-btn px-2.5 py-1 rounded-full bg-brand-500 text-white font-medium cursor-pointer whitespace-nowrap" onclick="filterMapLayer('all', this)">全部示意點 (4)</span>
+<span class="map-layer-btn px-2.5 py-1 rounded-full bg-sky-50 text-sky-700 border border-sky-200 hover:bg-sky-100 cursor-pointer whitespace-nowrap" onclick="filterMapLayer('shade', this)">遮蔭示意點 (2)</span>
+<span class="map-layer-btn px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 cursor-pointer whitespace-nowrap" onclick="filterMapLayer('invasive', this)">警戒示意點 (1)</span>
+<span class="map-layer-btn px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 cursor-pointer whitespace-nowrap" onclick="filterMapLayer('tree', this)">喬木示意點 (2)</span>
+</div>
+</div>
+<!-- 地圖畫布區域 (以擬真校園地圖展示) -->
+<div class="responsive-map relative overflow-hidden" style="background:#e8f2ef"><div id="campusRealMap" style="position:absolute;inset:0"></div><div id="campusMapStatus" style="position:absolute;top:10px;left:10px;right:48px;z-index:3;background:#fffffff2;padding:8px 10px;border-radius:10px;font-size:11px;color:#315e70;box-shadow:0 2px 10px #315e701a;pointer-events:none">載入真實校園地圖中…</div><div style="position:absolute;right:10px;top:100px;z-index:3;display:grid;gap:6px"><button class="campus-map-control" onclick="campusReset()" type="button">校園</button><button class="campus-map-control" id="campusTiltButton" onclick="campusTilt()" type="button">2D</button><button class="campus-map-control" onclick="locateUserMock()" type="button">定位</button></div><div style="position:absolute;bottom:24px;left:10px;z-index:2;background:#fffffff0;padding:5px 8px;border-radius:8px;font-size:10px;color:#315e70;pointer-events:none">植物點位：原版示意資料，未經實地測量</div><div class="absolute bottom-3 left-3 right-3 bg-white p-3.5 rounded-2xl shadow-xl border border-slate-200 z-30 transition-all hidden" id="mapInfoCard">
+<div class="flex items-start justify-between">
+<div class="flex items-center space-x-2.5">
+<div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-lg" id="popupIconBox">
+<div class="species-thumb" id="popupIcon"><svg aria-label="大花咸豐草植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#62865b" stroke-linecap="round" stroke-width="3"><path d="M48 94Q54 55 42 22M52 68L77 47M50 76L24 58"></path></g><g fill="#739b68"><path d="M50 76Q23 76 15 53Q39 47 50 76M53 66Q79 70 88 40Q65 42 53 66M48 47Q24 46 23 29Q41 29 48 47"></path></g><g transform="translate(42 24)"><g fill="#fffdf1" stroke="#d5d7c4" stroke-width=".6"><ellipse cy="-13" rx="6" ry="12" transform="rotate(0)"></ellipse><ellipse cy="-13" rx="6" ry="12" transform="rotate(72)"></ellipse><ellipse cy="-13" rx="6" ry="12" transform="rotate(144)"></ellipse><ellipse cy="-13" rx="6" ry="12" transform="rotate(216)"></ellipse><ellipse cy="-13" rx="6" ry="12" transform="rotate(288)"></ellipse></g><circle fill="#d6a641" r="8"></circle><circle fill="#bc8a31" r="4"></circle></g><g transform="translate(77 47) scale(.66)"><g fill="#fffdf1"><ellipse cy="-13" rx="6" ry="12" transform="rotate(0)"></ellipse><ellipse cy="-13" rx="6" ry="12" transform="rotate(72)"></ellipse><ellipse cy="-13" rx="6" ry="12" transform="rotate(144)"></ellipse><ellipse cy="-13" rx="6" ry="12" transform="rotate(216)"></ellipse><ellipse cy="-13" rx="6" ry="12" transform="rotate(288)"></ellipse></g><circle fill="#d6a641" r="8"></circle></g></svg></div>
+</div>
+<div>
+<div class="flex items-center gap-1.5 flex-wrap">
+<h4 class="text-xs font-bold text-slate-900" id="popupTitle">大花咸豐草 (強勢入侵警戒)</h4>
+<span class="text-[9px] bg-rose-100 text-rose-800 font-bold px-1.5 py-0.2 rounded" id="popupBadge">強勢草本 · 建議移除</span>
+</div>
+<p class="text-[10px] text-slate-500 mt-0.5" id="popupLoc">牧羊草坪西側斜坡 (佔地約18㎡，排擠原生草皮)</p>
+</div>
+</div>
+<button class="text-slate-400 hover:text-slate-600 p-1 text-xs" onclick="closeMapPopup()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<!-- 環境機能指標條 -->
+<div class="mt-2 grid grid-cols-2 gap-1.5 text-[10px]" id="popupMetrics">
+<div class="bg-slate-50 px-2 py-1 rounded border border-slate-100 flex items-center justify-between">
+<span class="text-slate-500">樹蔭遮蔽度：</span>
+<span class="font-bold text-slate-700" id="popupShadeVal">無遮蔭 (0%)</span>
+</div>
+<div class="bg-rose-50 px-2 py-1 rounded border border-rose-100 flex items-center justify-between">
+<span class="text-rose-700">治理建議：</span>
+<span class="font-bold text-rose-800" id="popupActionVal">列入優先除草清單</span>
+</div>
+</div>
+<div class="mt-2 pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
+<span class="text-slate-400 font-mono text-[9px]" id="popupGps">GPS: 25.1745° N, 121.4482° E</span>
+<div class="flex gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-medium hover:bg-slate-200 text-[10px]" onclick="openRecordModal()">
+                        + 回報現況
+                      </button>
+<button class="px-2.5 py-1 rounded-lg bg-brand-500 text-white font-medium hover:bg-brand-600 text-[10px]" onclick="openPlantDetail('大葉桃花心木')">
+                        完整生態資料
+                      </button>
+</div>
+</div>
+</div></div>
+</section>
+<!-- 模組 3: 植物數位圖鑑 (Digital Field Guide) -->
+<section class="screen-module hidden p-4" id="module-guide">
+<div class="flex items-center justify-between mb-3">
+<h3 class="text-sm font-bold text-slate-900">淡江校園植物資料庫</h3>
+<span class="text-xs text-brand-600">已建置 8 種校園代表種</span>
+</div>
+<!-- 搜尋與分類 -->
+<div class="relative mb-3">
+<i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+<input class="w-full pl-8 pr-3 py-2 text-xs bg-white rounded-xl border border-slate-200 focus:outline-none focus:ring-1 focus:ring-brand-500 shadow-xs" id="guideSearchInput" oninput="filterPlants()" placeholder="輸入植物中文名、學名或生態特徵..." type="text"/>
+</div>
+<!-- 分類按鈕 -->
+<div class="flex gap-1.5 mb-4 overflow-x-auto custom-scrollbar pb-1 text-xs">
+<button class="guide-filter-btn px-3 py-1 rounded-full bg-brand-500 text-white font-medium" onclick="setFilter('all', this)">全部</button>
+<button class="guide-filter-btn px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600" onclick="setFilter('喬木', this)">喬木</button>
+<button class="guide-filter-btn px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600" onclick="setFilter('灌木', this)">灌木</button>
+<button class="guide-filter-btn px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600" onclick="setFilter('草本/藤本', this)">草本/藤本</button>
+</div>
+<!-- 植物卡片清單 Grid -->
+<div class="grid grid-cols-1 gap-2.5" id="plantGrid">
+<!-- 卡片 1 -->
+<div class="plant-card bg-white p-3 rounded-2xl border border-slate-200 shadow-xs hover:border-brand-400 transition cursor-pointer" data-category="喬木" data-name="榕樹" onclick="openPlantDetail('榕樹')">
+<div class="flex space-x-3">
+<div class="w-20 h-20 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700 flex-shrink-0 relative">
+<svg aria-label="榕樹植物特徵插畫" role="img" style="width:92%;height:78%;margin-top:17%;display:block;pointer-events:none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" fill="#b9d7bc" rx="37" ry="4"></ellipse><g fill="none" stroke="#95765a" stroke-linecap="round"><path d="M48 88L49 53M49 70L29 49M50 65L73 45" stroke-width="9"></path><path d="M23 51V87M33 54L32 86M68 51L69 87M79 49L80 85" stroke-width="2.2"></path><path d="M43 88L49 77 57 88" stroke-width="4"></path></g><path d="M9 48Q4 36 17 29Q18 16 35 18Q46 7 60 17Q77 10 85 26Q99 30 94 46Q99 59 80 61Q66 68 53 60Q39 68 25 61Q8 62 9 48Z" fill="#56896a"></path><g fill="#8db58a"><ellipse cx="28" cy="35" rx="15" ry="10"></ellipse><ellipse cx="52" cy="26" rx="17" ry="10"></ellipse><ellipse cx="76" cy="38" rx="14" ry="10"></ellipse><ellipse cx="48" cy="47" rx="19" ry="10"></ellipse></g><g fill="#c4d8a0"><ellipse cx="23" cy="31" rx="5" ry="2" transform="rotate(-25 23 31)"></ellipse><ellipse cx="55" cy="22" rx="6" ry="2"></ellipse><ellipse cx="77" cy="34" rx="5" ry="2"></ellipse></g></svg>
+<span class="absolute top-1 left-1 text-[9px] bg-emerald-600 text-white px-1.5 py-0.2 rounded">校園調查#01</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-xs font-bold text-slate-900">正榕 (榕樹)</h4>
+<span class="text-[10px] text-slate-400 italic font-mono block">Ficus microcarpa</span>
+</div>
+<span class="text-[10px] bg-emerald-50 text-brand-700 px-2 py-0.5 rounded-full font-medium">桑科 喬木</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1 line-clamp-2">具垂懸氣生根，可接觸地面木質化成支柱根；隱頭花序，淡江宮燈大道綠蔭主體。</p>
+<div class="flex gap-2 mt-2 text-[10px] text-slate-400">
+<span><i class="fa-solid fa-location-dot text-emerald-600"></i> 宮燈大道兩側</span>
+<span><i class="fa-solid fa-shield-halved text-amber-500"></i> 原生種</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 卡片 2 -->
+<div class="plant-card bg-white p-3 rounded-2xl border border-slate-200 shadow-xs hover:border-brand-400 transition cursor-pointer" data-category="喬木" data-name="大葉桃花心木" onclick="openPlantDetail('大葉桃花心木')">
+<div class="flex space-x-3">
+<div class="w-20 h-20 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 flex-shrink-0 relative">
+<svg aria-label="大葉桃花心木植物特徵插畫" role="img" style="width:92%;height:78%;margin-top:17%;display:block;pointer-events:none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M18 90Q42 51 78 13" fill="none" stroke="#86744e" stroke-width="2.6"></path><g fill="#648c55" stroke="#46734b" stroke-width=".6"><path d="M31 70Q4 70 7 43Q25 45 31 70Z"></path><path d="M35 65Q65 69 74 46Q49 43 35 65Z"></path><path d="M44 53Q15 50 19 26Q38 31 44 53Z"></path><path d="M49 47Q76 49 86 29Q65 24 49 47Z"></path><path d="M59 35Q33 31 38 12Q54 17 59 35Z"></path><path d="M65 28Q89 29 95 9Q78 9 65 28Z"></path></g><g fill="none" stroke="#b4c68c" stroke-width=".8"><path d="M31 70L12 49M35 65L68 49M44 53L24 31M49 47L80 32M59 35L41 16M65 28L90 13"></path></g><path d="M78 91Q60 84 78 63Q89 61 87 75Q84 86 78 91Z" fill="#bc9564"></path><path d="M78 91L81 72" fill="none" stroke="#87623d"></path></svg>
+<span class="absolute top-1 left-1 text-[9px] bg-amber-600 text-white px-1.5 py-0.2 rounded">校園調查#02</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-xs font-bold text-slate-900">大葉桃花心木</h4>
+<span class="text-[10px] text-slate-400 italic font-mono block">Swietenia macrophylla</span>
+</div>
+<span class="text-[10px] bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full font-medium">楝科 喬木</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1 line-clamp-2">偶數羽狀複葉，春天換葉呈現紅褐色；種子具翅如直升機螺旋飛散，生態教學絕佳材料。</p>
+<div class="flex gap-2 mt-2 text-[10px] text-slate-400">
+<span><i class="fa-solid fa-location-dot text-emerald-600"></i> 牧羊草坪</span>
+<span><i class="fa-solid fa-wind text-blue-500"></i> 風力傳播</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 卡片 3 -->
+<div class="plant-card bg-white p-3 rounded-2xl border border-slate-200 shadow-xs hover:border-brand-400 transition cursor-pointer" data-category="灌木" data-name="金露花" onclick="openPlantDetail('金露花')">
+<div class="flex space-x-3">
+<div class="w-20 h-20 rounded-xl bg-purple-100 flex items-center justify-center text-purple-700 flex-shrink-0 relative">
+<svg aria-label="金露花植物特徵插畫" role="img" style="width:92%;height:78%;margin-top:17%;display:block;pointer-events:none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#6c9060" stroke-linecap="round" stroke-width="2.3"><path d="M22 90Q40 40 52 14M38 62Q66 48 77 29M45 48Q31 38 22 30M53 26Q67 44 68 78"></path></g><g fill="#719b68"><path d="M39 62Q12 65 9 48Q28 43 39 62Z"></path><path d="M43 51Q67 58 77 47Q60 36 43 51Z"></path><path d="M49 34Q28 32 28 17Q43 15 49 34Z"></path><path d="M61 42Q83 41 88 25Q70 25 61 42Z"></path></g><g fill="#e5ad50" stroke="#c58a35" stroke-width=".7"><circle cx="68" cy="59" r="5"></circle><circle cx="75" cy="68" r="5"></circle><circle cx="64" cy="70" r="5"></circle><circle cx="69" cy="80" r="5"></circle><circle cx="63" cy="89" r="4"></circle></g><g transform="translate(52 16) scale(0.72)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g><g transform="translate(24 30) scale(0.72)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g><g transform="translate(34 39) scale(0.66)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g><g transform="translate(77 29) scale(0.65)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g><g transform="translate(49 29) scale(0.55)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g></svg>
+<span class="absolute top-1 left-1 text-[9px] bg-purple-600 text-white px-1.5 py-0.2 rounded">校園調查#03</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-xs font-bold text-slate-900">金露花</h4>
+<span class="text-[10px] text-slate-400 italic font-mono block">Duranta erecta</span>
+</div>
+<span class="text-[10px] bg-purple-50 text-purple-700 px-2 py-0.5 rounded-full font-medium">馬鞭草科 灌木</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1 line-clamp-2">淡紫色小花串，核果球形熟時金黃色如串串金珠，常用作校園綠籬防護。</p>
+<div class="flex gap-2 mt-2 text-[10px] text-slate-400">
+<span><i class="fa-solid fa-location-dot text-emerald-600"></i> 福園圍籬周圍</span>
+<span><i class="fa-solid fa-triangle-exclamation text-amber-500"></i> 果實有微毒</span>
+</div>
+</div>
+</div>
+</div>
+<!-- 卡片 4 -->
+<div class="plant-card bg-white p-3 rounded-2xl border border-slate-200 shadow-xs hover:border-brand-400 transition cursor-pointer" data-category="草本/藤本" data-name="朱槿" onclick="openPlantDetail('朱槿')">
+<div class="flex space-x-3">
+<div class="w-20 h-20 rounded-xl bg-rose-100 flex items-center justify-center text-rose-700 flex-shrink-0 relative">
+<svg aria-label="朱槿植物特徵插畫" role="img" style="width:92%;height:78%;margin-top:17%;display:block;pointer-events:none" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M40 93Q48 73 56 51" fill="none" stroke="#65895d" stroke-width="3"></path><path d="M43 82L16 67 21 62 15 57 24 55 24 50 35 54 40 51 48 67Z" fill="#769c6e"></path><path d="M47 79L77 65 76 59 85 54 75 52 74 46 62 52 57 49 48 65Z" fill="#508961"></path><g fill="#e88b93" stroke="#c65d71" stroke-width=".9"><path d="M50 49C19 49 10 24 28 18C42 10 51 30 50 49Z"></path><path d="M50 49C29 21 48 4 62 14C76 24 62 41 50 49Z"></path><path d="M50 49C65 19 92 25 91 43C90 59 66 61 50 49Z"></path><path d="M50 49C84 49 85 76 69 80C53 84 47 65 50 49Z"></path><path d="M50 49C45 78 20 76 19 60C17 44 38 41 50 49Z"></path></g><circle cx="50" cy="49" fill="#a83f59" r="9"></circle><path d="M50 49Q62 38 79 20" fill="none" stroke="#f3c2a1" stroke-linecap="round" stroke-width="3.5"></path><g fill="#e9bd55"><circle cx="71" cy="28" r="2.5"></circle><circle cx="75" cy="25" r="2.5"></circle><circle cx="78" cy="21" r="2.5"></circle></g><g fill="#bd4e60"><circle cx="80" cy="17" r="2.7"></circle><circle cx="84" cy="20" r="2.5"></circle><circle cx="78" cy="21" r="2.3"></circle></g></svg>
+<span class="absolute top-1 left-1 text-[9px] bg-rose-600 text-white px-1.5 py-0.2 rounded">校園調查#04</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-xs font-bold text-slate-900">朱槿 (扶桑花)</h4>
+<span class="text-[10px] text-slate-400 italic font-mono block">Hibiscus rosa-sinensis</span>
+</div>
+<span class="text-[10px] bg-rose-50 text-rose-700 px-2 py-0.5 rounded-full font-medium">錦葵科 灌木</span>
+</div>
+<p class="text-[11px] text-slate-500 mt-1 line-clamp-2">單體雄蕊包圍花柱突出花冠外，終年開花，蜜腺發達吸引校園蜂蝶訪花。</p>
+<div class="flex gap-2 mt-2 text-[10px] text-slate-400">
+<span><i class="fa-solid fa-location-dot text-emerald-600"></i> 工學大樓中庭</span>
+<span><i class="fa-solid fa-sun text-rose-500"></i> 全日照</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- 模組 4: AI 智慧植物辨識相機 (全新實作模組) -->
+<section class="screen-module hidden p-4" id="module-ai">
+<div class="flex items-center justify-between mb-3">
+<div>
+<div class="flex items-center gap-1.5">
+<span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">Gemini Pro 視覺多模態</span>
+<span class="text-[10px] text-slate-400">智慧調查工具</span>
+</div>
+<h3 class="text-sm font-bold text-slate-900 mt-0.5">AI 校園植物即時辨識相機</h3>
+</div>
+</div>
+<!-- 觀景窗 / 相機拍攝預覽區域 -->
+<div class="relative bg-slate-900 rounded-2xl overflow-hidden shadow-inner border border-slate-800 text-white mb-3">
+<!-- 預覽框 / 影像區 -->
+<div class="h-56 relative flex flex-col items-center justify-center p-4 bg-gradient-to-b from-slate-900/60 to-slate-950/90" id="aiPreviewBox">
+<div class="text-center" id="aiPlaceholder">
+<div class="w-16 h-16 rounded-full bg-white/10 mx-auto flex items-center justify-center mb-2 border border-white/20">
+<i class="fa-solid fa-camera text-2xl text-emerald-400"></i>
+</div>
+<p class="text-xs font-medium text-slate-200">對準校園植物葉片、花朵或果實</p>
+<span class="text-[10px] text-slate-400 block mt-0.5">支援手機鏡頭拍照或相簿選取</span>
+</div>
+<!-- 模擬拍攝預覽影像 (載入後顯示) -->
+<div class="hidden absolute inset-0 bg-cover bg-center" id="aiImageContainer">
+<!-- 動態由 JS 填寫背景圖 -->
+</div>
+<!-- 鏡頭四角對焦標記 (Camera Frame Brackets) -->
+<div class="absolute inset-4 pointer-events-none">
+<div class="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-emerald-400"></div>
+<div class="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-emerald-400"></div>
+<div class="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-emerald-400"></div>
+<div class="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-emerald-400"></div>
+</div>
+<!-- 掃描雷達光束動效 (辨識中觸發) -->
+<div class="hidden absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-emerald-400 to-transparent shadow-[0_0_15px_#34d399] animate-bounce" id="scanLine"></div>
+</div>
+<!-- 底部拍攝工具列 -->
+<div class="p-3 bg-slate-800/90 backdrop-blur-sm border-t border-slate-700/60 flex items-center justify-between">
+<label class="cursor-pointer text-slate-300 hover:text-white text-xs flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-700/50 border border-slate-600">
+<i class="fa-regular fa-image"></i>
+<span>相簿選圖</span>
+<input accept="image/*" class="hidden" onchange="handleImageUpload(event)" type="file"/>
+</label>
+<!-- 拍照辨識主快門按鈕 -->
+<button class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center text-lg shadow-lg hover:bg-emerald-400 active:scale-95 transition border-2 border-white" id="snapBtn" onclick="triggerAiScan('mahogany')">
+<i class="fa-solid fa-bolt"></i>
+</button>
+<div class="flex items-center gap-1">
+<button class="text-[10px] text-emerald-300 bg-emerald-950/70 border border-emerald-700/60 px-2 py-1.5 rounded-lg hover:bg-emerald-900" onclick="triggerAiScan('banyan')" title="載入淡江校園實測範例">
+                      範例:宮燈正榕
+                    </button>
+</div>
+</div>
+</div>
+<!-- 快速測試範例標籤 -->
+<div class="flex items-center justify-between text-[11px] mb-3 px-1">
+<span class="text-slate-500">校園現場拍攝範例點選：</span>
+<div class="flex gap-1.5">
+<button class="text-[10px] px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200" onclick="triggerAiScan('mahogany')">
+                    牧羊草坪 桃花心木
+                  </button>
+<button class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 hover:bg-emerald-200" onclick="triggerAiScan('banyan')">
+                    宮燈大道 正榕
+                  </button>
+</div>
+</div>
+<!-- 辨識中 Loading 狀態 -->
+<div class="hidden bg-white p-4 rounded-2xl border border-slate-200 text-center shadow-xs" id="aiLoading">
+<div class="inline-block w-8 h-8 border-3 border-emerald-500 border-t-transparent rounded-full animate-spin mb-2"></div>
+<h4 class="text-xs font-bold text-slate-800">Gemini 視覺模型比對特徵中...</h4>
+<p class="text-[10px] text-slate-500 mt-1">正在比對淡江校園植物資料庫之葉脈、樹皮與果實形態</p>
+</div>
+<!-- 辨識結果卡片 (Result Card) -->
+<div class="hidden bg-white p-4 rounded-2xl border border-emerald-300 shadow-sm space-y-3" id="aiResultCard">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-[9px] bg-emerald-100 text-brand-700 font-bold px-2 py-0.5 rounded-full" id="aiResultBadge">高置信度 (96%)</span>
+<span class="text-[10px] text-slate-400 font-mono">校園代表種匹配</span>
+</div>
+<h4 class="text-base font-bold text-slate-900 mt-1" id="aiResultName">大葉桃花心木</h4>
+<span class="text-[10px] text-slate-400 italic font-mono block" id="aiResultSci">Swietenia macrophylla King</span>
+</div>
+<div class="w-10 h-10 rounded-xl bg-emerald-50 text-brand-600 flex items-center justify-center text-xl">
+<div class="species-thumb" id="aiResultIcon"><svg aria-label="大葉桃花心木植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M18 90Q42 51 78 13" fill="none" stroke="#86744e" stroke-width="2.6"></path><g fill="#648c55" stroke="#46734b" stroke-width=".6"><path d="M31 70Q4 70 7 43Q25 45 31 70Z"></path><path d="M35 65Q65 69 74 46Q49 43 35 65Z"></path><path d="M44 53Q15 50 19 26Q38 31 44 53Z"></path><path d="M49 47Q76 49 86 29Q65 24 49 47Z"></path><path d="M59 35Q33 31 38 12Q54 17 59 35Z"></path><path d="M65 28Q89 29 95 9Q78 9 65 28Z"></path></g><g fill="none" stroke="#b4c68c" stroke-width=".8"><path d="M31 70L12 49M35 65L68 49M44 53L24 31M49 47L80 32M59 35L41 16M65 28L90 13"></path></g><path d="M78 91Q60 84 78 63Q89 61 87 75Q84 86 78 91Z" fill="#bc9564"></path><path d="M78 91L81 72" fill="none" stroke="#87623d"></path></svg></div>
+</div>
+</div>
+<!-- 辨識依據與特徵摘要 -->
+<div class="bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs">
+<div class="text-[11px] font-bold text-slate-700 mb-1 flex items-center gap-1">
+<i class="fa-solid fa-microscope text-brand-500"></i> AI 形態辨識依據：
+                  </div>
+<p class="text-[11px] text-slate-600 leading-relaxed" id="aiResultFeature">
+                    觀察到互生偶數羽狀複葉、小葉斜卵形全緣；樹皮具深縱向裂紋。符合淡江牧羊草坪代表樹種之特徵。
+                  </p>
+</div>
+<!-- 與既有系統兩大深度串聯按鈕 -->
+<div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+<button class="w-full py-2 bg-emerald-50 text-brand-700 font-bold rounded-xl border border-emerald-200 hover:bg-emerald-100 flex items-center justify-center gap-1.5 transition" id="aiGoGuideBtn" onclick="openPlantFromAi()">
+<i class="fa-solid fa-book-atlas"></i> 查閱圖鑑資料
+                  </button>
+<button class="w-full py-2 bg-brand-500 text-white font-bold rounded-xl hover:bg-brand-600 shadow-sm flex items-center justify-center gap-1.5 transition" id="aiReportBtn" onclick="reportFromAi()">
+<i class="fa-solid fa-location-dot"></i> 通報至地圖
+                  </button>
+</div>
+</div>
+</section>
+<!-- 模組 5: 植物辨識互動測驗 (Quiz) -->
+<section class="screen-module hidden p-4" id="module-quiz">
+<div class="flex items-center justify-between mb-2">
+<div>
+<h3 class="text-sm font-bold text-slate-900">植物辨識數位學習互動</h3>
+<p class="text-[10px] text-slate-500">考驗您對淡江校園生態特徵的熟悉度！</p>
+</div>
+<div class="text-right">
+<span class="text-xs font-mono font-bold text-brand-600 bg-brand-50 px-2 py-1 rounded-lg">得分: <span id="quizScore">0</span>/100</span>
+</div>
+</div>
+<!-- 題型選擇 Tab (選擇題 vs 拖曳題) -->
+<div class="flex bg-slate-200 p-1 rounded-xl mb-3 text-xs">
+<button class="flex-1 py-1.5 rounded-lg bg-white font-bold text-slate-800 shadow-xs" id="tabChoiceBtn" onclick="switchQuizType('choice')">
+                  題型一：單選辨識題
+                </button>
+<button class="flex-1 py-1.5 rounded-lg text-slate-600 font-medium" id="tabDragBtn" onclick="switchQuizType('drag')">
+                  題型二：圖片拖曳配對
+                </button>
+</div>
+<!-- 題目 1: 選擇題 -->
+<div class="space-y-3" id="quizChoiceContainer">
+<div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+<div class="flex justify-between items-center text-[11px] text-slate-400 mb-2">
+<span class="bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded font-bold">Q1. 生態習性觀察</span>
+<span>1/2</span>
+</div>
+<h4 class="text-xs font-bold text-slate-800 mb-2 leading-relaxed">
+                    在淡江「宮燈大道」旁，哪一種植物以其發達的「氣生根」垂入土中形成支柱根為主要特徵？
+                  </h4>
+<div class="space-y-2 mt-3" id="choiceOptions">
+<button class="w-full text-left p-2.5 rounded-xl border border-slate-200 text-xs font-medium hover:bg-slate-50 flex items-center justify-between transition" onclick="answerChoice(this, false)">
+<span>A. 金露花 (Duranta erecta)</span>
+<i class="fa-regular fa-circle text-slate-300"></i>
+</button>
+<button class="w-full text-left p-2.5 rounded-xl border border-slate-200 text-xs font-medium hover:bg-slate-50 flex items-center justify-between transition" onclick="answerChoice(this, true)">
+<span>B. 正榕 (Ficus microcarpa)</span>
+<i class="fa-regular fa-circle text-slate-300"></i>
+</button>
+<button class="w-full text-left p-2.5 rounded-xl border border-slate-200 text-xs font-medium hover:bg-slate-50 flex items-center justify-between transition" onclick="answerChoice(this, false)">
+<span>C. 大葉桃花心木</span>
+<i class="fa-regular fa-circle text-slate-300"></i>
+</button>
+</div>
+<!-- 即時回饋提示框 (即時顯示) -->
+<div class="hidden mt-3 p-2.5 rounded-xl text-xs" id="choiceFeedback">
+<!-- 動態由 JS 填寫 -->
+</div>
+</div>
+</div>
+<!-- 題目 2: 圖片拖曳配對題 -->
+<div class="hidden space-y-3" id="quizDragContainer">
+<div class="bg-white p-3.5 rounded-2xl border border-slate-200 shadow-xs">
+<div class="flex justify-between items-center text-[11px] text-slate-400 mb-1">
+<span class="bg-purple-50 text-purple-700 px-2 py-0.5 rounded font-bold">互動拖曳分類題</span>
+<span>請將植物標籤拖曳配對</span>
+</div>
+<p class="text-xs text-slate-600 mb-3">請將下方的植物名稱標籤，放入正確的果實/傳播方式分類槽中：</p>
+<!-- 拖曳標籤源 -->
+<div class="p-2.5 bg-slate-50 rounded-xl border border-dashed border-slate-300 mb-3">
+<span class="text-[10px] text-slate-400 block mb-1">可拖曳標籤（點擊或拖放）：</span>
+<div class="flex flex-wrap gap-2" id="draggableTokens">
+<span class="cursor-grab active:cursor-grabbing px-2.5 py-1 bg-amber-500 text-white rounded-lg text-xs font-medium shadow-xs flex items-center gap-1" draggable="true" id="token-mahogany" onclick="quickAssign(this, 'slot-wind')" ondragstart="drag(event)"><span class="species-thumb"><svg aria-label="大葉桃花心木植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M18 90Q42 51 78 13" fill="none" stroke="#86744e" stroke-width="2.6"></path><g fill="#648c55" stroke="#46734b" stroke-width=".6"><path d="M31 70Q4 70 7 43Q25 45 31 70Z"></path><path d="M35 65Q65 69 74 46Q49 43 35 65Z"></path><path d="M44 53Q15 50 19 26Q38 31 44 53Z"></path><path d="M49 47Q76 49 86 29Q65 24 49 47Z"></path><path d="M59 35Q33 31 38 12Q54 17 59 35Z"></path><path d="M65 28Q89 29 95 9Q78 9 65 28Z"></path></g><g fill="none" stroke="#b4c68c" stroke-width=".8"><path d="M31 70L12 49M35 65L68 49M44 53L24 31M49 47L80 32M59 35L41 16M65 28L90 13"></path></g><path d="M78 91Q60 84 78 63Q89 61 87 75Q84 86 78 91Z" fill="#bc9564"></path><path d="M78 91L81 72" fill="none" stroke="#87623d"></path></svg></span>
+<i class="fa-solid fa-grip-vertical text-[10px]"></i> 大葉桃花心木
+                      </span>
+<span class="cursor-grab active:cursor-grabbing px-2.5 py-1 bg-purple-500 text-white rounded-lg text-xs font-medium shadow-xs flex items-center gap-1" draggable="true" id="token-duranta" onclick="quickAssign(this, 'slot-berry')" ondragstart="drag(event)"><span class="species-thumb"><svg aria-label="金露花植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#6c9060" stroke-linecap="round" stroke-width="2.3"><path d="M22 90Q40 40 52 14M38 62Q66 48 77 29M45 48Q31 38 22 30M53 26Q67 44 68 78"></path></g><g fill="#719b68"><path d="M39 62Q12 65 9 48Q28 43 39 62Z"></path><path d="M43 51Q67 58 77 47Q60 36 43 51Z"></path><path d="M49 34Q28 32 28 17Q43 15 49 34Z"></path><path d="M61 42Q83 41 88 25Q70 25 61 42Z"></path></g><g fill="#e5ad50" stroke="#c58a35" stroke-width=".7"><circle cx="68" cy="59" r="5"></circle><circle cx="75" cy="68" r="5"></circle><circle cx="64" cy="70" r="5"></circle><circle cx="69" cy="80" r="5"></circle><circle cx="63" cy="89" r="4"></circle></g><g transform="translate(52 16) scale(0.72)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g><g transform="translate(24 30) scale(0.72)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g><g transform="translate(34 39) scale(0.66)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g><g transform="translate(77 29) scale(0.65)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g><g transform="translate(49 29) scale(0.55)"><path d="M0 -3C-8 -12 -14 -2 -7 3C-16 9 -5 15 0 7C5 15 16 9 7 3C14 -2 8 -12 0 -3Z" fill="#a28bc9" stroke="#f8efff" stroke-width="1.5"></path><circle fill="#f9e9b4" r="2"></circle></g></svg></span>
+<i class="fa-solid fa-grip-vertical text-[10px]"></i> 金露花
+                      </span>
+</div>
+</div>
+<!-- 放置槽 -->
+<div class="space-y-2">
+<div class="p-3 bg-emerald-50/50 rounded-xl border-2 border-dashed border-emerald-300 min-h-[50px] flex flex-col justify-center" id="slot-wind" ondragover="allowDrop(event)" ondrop="drop(event, '風力傳播（具翅膜種子）')">
+<span class="text-[10px] font-bold text-emerald-800">目標槽 A：風力傳播（具翅膜螺旋下落種子）</span>
+<div class="slot-content flex flex-wrap gap-1 mt-1 text-[11px] text-slate-400 italic">放置於此區</div>
+</div>
+<div class="p-3 bg-purple-50/50 rounded-xl border-2 border-dashed border-purple-300 min-h-[50px] flex flex-col justify-center" id="slot-berry" ondragover="allowDrop(event)" ondrop="drop(event, '金黃色核果（具觀賞綠籬）')">
+<span class="text-[10px] font-bold text-purple-800">目標槽 B：金黃色核果串（常作修剪綠籬）</span>
+<div class="slot-content flex flex-wrap gap-1 mt-1 text-[11px] text-slate-400 italic">放置於此區</div>
+</div>
+</div>
+<div class="hidden mt-2 p-2 bg-emerald-100 text-emerald-800 rounded-lg text-xs text-center font-medium" id="dragFeedback">
+                    配對正確！您已掌握植物繁殖與外觀特徵機制！
+                  </div>
+</div>
+</div>
+</section>
+<!-- 模組 5: QR Code 導覽與專題介紹 -->
+<section class="screen-module hidden p-4" id="module-route">
+<!-- QR Code 掃描模擬 -->
+<div class="bg-gradient-to-r from-brand-600 to-coastal-500 text-white p-4 rounded-2xl shadow-sm mb-4">
+<div class="flex items-center space-x-3">
+<div class="w-14 h-14 bg-white p-1 rounded-xl flex items-center justify-center flex-shrink-0">
+<i class="fa-solid fa-qrcode text-4xl text-slate-900"></i>
+</div>
+<div>
+<h4 class="text-xs font-bold uppercase tracking-wider text-emerald-200">校園現場即時導覽</h4>
+<h3 class="text-sm font-bold mt-0.5">現場植物解說立牌 QR Code</h3>
+<p class="text-[10px] text-emerald-100 mt-1">使用手機鏡頭對準觀察點壓克力銘牌，即可一鍵跳轉數位圖鑑！</p>
+</div>
+</div>
+</div>
+<!-- 探索路線規劃 -->
+<div class="mb-4">
+<div class="flex items-center justify-between mb-2">
+<h4 class="text-xs font-bold text-slate-800">推薦探索路線：淡江綠蔭文理散策</h4>
+<span class="text-[10px] text-slate-500">預計耗時 25 分鐘</span>
+</div>
+<!-- 步道站點 Steps -->
+<div class="space-y-2 border-l-2 border-emerald-300 ml-3 pl-3 relative text-xs">
+<div class="relative">
+<span class="w-3 h-3 rounded-full bg-emerald-600 border-2 border-white absolute -left-[19px] top-1"></span>
+<span class="text-[10px] text-emerald-700 font-bold">第一站：驚聲銅像旁</span>
+<h5 class="font-bold text-slate-800"><span class="species-thumb" style="float:right"><svg aria-label="黑板樹植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M48 95L53 15" fill="none" stroke="#8a7959" stroke-width="4"></path><g fill="#72956a" stroke="#567e58" stroke-width=".7"><path d="M51 44Q26 35 15 12Q40 12 51 44" transform="rotate(0 51 44)"></path><path d="M51 44Q26 35 15 12Q40 12 51 44" transform="rotate(60 51 44)"></path><path d="M51 44Q26 35 15 12Q40 12 51 44" transform="rotate(120 51 44)"></path><path d="M51 44Q26 35 15 12Q40 12 51 44" transform="rotate(180 51 44)"></path><path d="M51 44Q26 35 15 12Q40 12 51 44" transform="rotate(240 51 44)"></path><path d="M51 44Q26 35 15 12Q40 12 51 44" transform="rotate(300 51 44)"></path></g><g fill="none" stroke="#8b845c" stroke-width="2"><path d="M53 46Q67 65 62 94M55 47Q78 66 77 91"></path></g></svg></span>黑板樹與草坪樹冠層</h5>
+<p class="text-[10px] text-slate-500">觀察分枝輪生與白色乳汁特徵。</p>
+</div>
+<div class="relative pt-2">
+<span class="w-3 h-3 rounded-full bg-emerald-600 border-2 border-white absolute -left-[19px] top-3"></span>
+<span class="text-[10px] text-emerald-700 font-bold">第二站：宮燈大道傳統走廊</span>
+<h5 class="font-bold text-slate-800"><span class="species-thumb" style="float:right"><svg aria-label="榕樹植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" fill="#b9d7bc" rx="37" ry="4"></ellipse><g fill="none" stroke="#95765a" stroke-linecap="round"><path d="M48 88L49 53M49 70L29 49M50 65L73 45" stroke-width="9"></path><path d="M23 51V87M33 54L32 86M68 51L69 87M79 49L80 85" stroke-width="2.2"></path><path d="M43 88L49 77 57 88" stroke-width="4"></path></g><path d="M9 48Q4 36 17 29Q18 16 35 18Q46 7 60 17Q77 10 85 26Q99 30 94 46Q99 59 80 61Q66 68 53 60Q39 68 25 61Q8 62 9 48Z" fill="#56896a"></path><g fill="#8db58a"><ellipse cx="28" cy="35" rx="15" ry="10"></ellipse><ellipse cx="52" cy="26" rx="17" ry="10"></ellipse><ellipse cx="76" cy="38" rx="14" ry="10"></ellipse><ellipse cx="48" cy="47" rx="19" ry="10"></ellipse></g><g fill="#c4d8a0"><ellipse cx="23" cy="31" rx="5" ry="2" transform="rotate(-25 23 31)"></ellipse><ellipse cx="55" cy="22" rx="6" ry="2"></ellipse><ellipse cx="77" cy="34" rx="5" ry="2"></ellipse></g></svg></span>百年正榕生態系</h5>
+<p class="text-[10px] text-slate-500">觀察氣生根與鳥類停棲隱頭果實。</p>
+</div>
+<div class="relative pt-2">
+<span class="w-3 h-3 rounded-full bg-emerald-600 border-2 border-white absolute -left-[19px] top-3"></span>
+<span class="text-[10px] text-emerald-700 font-bold">第三站：牧羊草坪綠坡</span>
+<h5 class="font-bold text-slate-800"><span class="species-thumb" style="float:right"><svg aria-label="大葉桃花心木植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M18 90Q42 51 78 13" fill="none" stroke="#86744e" stroke-width="2.6"></path><g fill="#648c55" stroke="#46734b" stroke-width=".6"><path d="M31 70Q4 70 7 43Q25 45 31 70Z"></path><path d="M35 65Q65 69 74 46Q49 43 35 65Z"></path><path d="M44 53Q15 50 19 26Q38 31 44 53Z"></path><path d="M49 47Q76 49 86 29Q65 24 49 47Z"></path><path d="M59 35Q33 31 38 12Q54 17 59 35Z"></path><path d="M65 28Q89 29 95 9Q78 9 65 28Z"></path></g><g fill="none" stroke="#b4c68c" stroke-width=".8"><path d="M31 70L12 49M35 65L68 49M44 53L24 31M49 47L80 32M59 35L41 16M65 28L90 13"></path></g><path d="M78 91Q60 84 78 63Q89 61 87 75Q84 86 78 91Z" fill="#bc9564"></path><path d="M78 91L81 72" fill="none" stroke="#87623d"></path></svg></span>大葉桃花心木群</h5>
+<p class="text-[10px] text-slate-500">尋找旋轉飄落的種子，體驗自然設計。</p>
+</div>
+</div>
+</div>
+<!-- 專題介紹與團隊資訊 -->
+<div class="bg-white p-3.5 rounded-2xl border border-slate-200 text-xs">
+<h4 class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+<i class="fa-solid fa-circle-info text-brand-600"></i> 專題企劃背景資訊
+                </h4>
+<p class="text-[11px] text-slate-600 leading-relaxed mb-3">
+                  本系統依據「里山里海校園生態智慧探險家」規劃，目標透過校園實地植物調查、GPS 空間定位、數位互動測驗與 QR Code 串聯，提升師生對淡江大學淡水校園綠地生態價值的認知與自主學習意願。
+                </p>
+<div class="grid grid-cols-2 gap-2 text-[10px] bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+<div>
+<span class="text-slate-400 block">專案組員</span>
+<span class="font-bold text-slate-700">莊云溱、李莉庭、葉思妤、吳堉昌</span>
+</div>
+<div>
+<span class="text-slate-400 block">場域範圍</span>
+<span class="font-bold text-slate-700">淡江大學淡水校園核心綠地</span>
+</div>
+<div class="col-span-2 mt-1 pt-1 border-t border-slate-200/60">
+<span class="text-slate-400 block">開發技術棧架構</span>
+<span class="font-mono text-slate-600">Leaflet.js + HTML5/JS + Google Sheets + Apps Script + Gemini Pro</span>
+</div>
+</div>
+</div>
+</section>
+<section class="screen-module hidden" id="module-reference"><div class="reference-content space-y-4" id="referenceContent">
+<!-- 卡片 1: 專題概要與作業規範確認 -->
+<div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+<div class="flex items-center gap-2 mb-2">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+<h2 class="text-sm font-bold text-slate-900">介面規格設計說明書</h2>
+</div>
+<p class="text-xs text-slate-600 leading-relaxed mb-3">
+          依據 W5「里山里海校園生態智慧探險家」企劃內容規劃之系統介面雛形說明圖，具體呈現數位記錄工具、GPS 空間定位、數位圖鑑與互動教材。
+        </p>
+<!-- 模組具體功能規格清單 (可隨左側頁面連動) -->
+<div class="space-y-2 text-xs">
+<div class="spec-card p-2.5 rounded-xl border border-emerald-300 bg-emerald-50/70" id="specCard-home">
+<div class="font-bold text-emerald-900 flex items-center justify-between">
+<span>模組 1: 首頁與探索入口</span>
+<span class="text-[10px] bg-emerald-200 text-emerald-800 px-1.5 py-0.2 rounded font-mono">首頁入口</span>
+</div>
+<ul class="list-disc list-inside text-[11px] text-emerald-800/80 mt-1 space-y-0.5">
+<li>以淡江綠色地圖為主題，提供專題簡介與調查成果總覽。</li>
+<li>四宮格核心功能卡片直覺導流，支援快速通報懸浮鈕。</li>
+<li>動態輪播「本週校園植物焦點」引導使用者參與。</li>
+</ul>
+</div>
+<div class="spec-card p-2.5 rounded-xl border border-slate-200 bg-slate-50" id="specCard-map">
+<div class="font-bold text-slate-800 flex items-center justify-between">
+<span>模組 2: 校園植物互動地圖 (機能升級)</span>
+<span class="text-[10px] bg-sky-100 text-sky-800 px-1.5 py-0.2 rounded font-mono">遮蔭 + 擴張警訊</span>
+</div>
+<ul class="list-disc list-inside text-[11px] text-slate-600 mt-1 space-y-0.5">
+<li><b>微氣候遮蔭圖層：</b>標示各喬木樹冠遮蔽率，提供師生夏季最涼爽的「避暑步行路線」。</li>
+<li><b>強勢種擴張警訊：</b>標記過度蔓延（如大花咸豐草）之點位與佔地面積，產出總務處移除/修剪建議。</li>
+<li><b>功能性觀察通報：</b>回報表單新增「遮蔭等級」與「是否需移除」評估欄位。</li>
+</ul>
+</div>
+<div class="spec-card p-2.5 rounded-xl border border-slate-200 bg-slate-50" id="specCard-guide">
+<div class="font-bold text-slate-800 flex items-center justify-between">
+<span>模組 3: 植物數位圖鑑</span>
+<span class="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-mono">資料庫檢索</span>
+</div>
+<ul class="list-disc list-inside text-[11px] text-slate-600 mt-1 space-y-0.5">
+<li>收錄 5~8 種代表性喬木、灌木與草本植物調查資料。</li>
+<li>支援即時關鍵字搜尋與分類 Tag 快篩。</li>
+<li>彈窗卡片完整呈現中文名、學名、物候、生態特徵與里山價值。</li>
+</ul>
+</div>
+<div class="spec-card p-2.5 rounded-xl border border-slate-200 bg-slate-50" id="specCard-ai">
+<div class="font-bold text-slate-800 flex items-center justify-between">
+<span class="text-emerald-700 font-bold">模組 4: AI 智慧植物辨識相機 (新增)</span>
+<span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded font-mono">Gemini Vision</span>
+</div>
+<ul class="list-disc list-inside text-[11px] text-slate-600 mt-1 space-y-0.5">
+<li><b>觀景窗與相簿選取：</b>HTML5 Capture 原生調用相機或相簿選圖。</li>
+<li><b>多模態特徵比對：</b>輸出植物名稱、學名、信心度 (96%) 與形態判斷依據。</li>
+<li><b>系統雙向串接：</b>支援「跳轉圖鑑詳情」與「自動帶入 GPS 與照片轉發通報」。</li>
+</ul>
+</div>
+<div class="spec-card p-2.5 rounded-xl border border-slate-200 bg-slate-50" id="specCard-quiz">
+<div class="font-bold text-slate-800 flex items-center justify-between">
+<span>模組 5: 植物辨識互動測驗</span>
+<span class="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-mono">互動教材</span>
+</div>
+<ul class="list-disc list-inside text-[11px] text-slate-600 mt-1 space-y-0.5">
+<li><b>單選題：</b>即時反饋正解與生態解說，加深辨認印象。</li>
+<li><b>拖曳題：</b>將植物依「傳播方式/果實特徵」拖拉分類。</li>
+<li>計分系統與即時學習回饋機制。</li>
+</ul>
+</div>
+<div class="spec-card p-2.5 rounded-xl border border-slate-200 bg-slate-50" id="specCard-route">
+<div class="font-bold text-slate-800 flex items-center justify-between">
+<span>模組 6: QR Code 導覽與專題</span>
+<span class="text-[10px] bg-slate-200 text-slate-700 px-1.5 py-0.2 rounded font-mono">實境策展</span>
+</div>
+<ul class="list-disc list-inside text-[11px] text-slate-600 mt-1 space-y-0.5">
+<li>規劃校園探索路線（驚聲銅像 ➔ 宮燈大道 ➔ 牧羊草坪）。</li>
+<li>實體 QR Code 標牌串聯實境導覽與圖鑑。</li>
+<li>載明研究動機、小組成員及技術工具與資料來源。</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- 卡片 2: 開發工具架構與可行性分析 (呼應題目要求：需考量具體可行性 非僅概念報告) -->
+<div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+<h3 class="text-xs font-bold text-slate-800 mb-2 flex items-center gap-1.5">
+<i class="fa-solid fa-screwdriver-wrench text-brand-600"></i> 開發技術與可行性架構
+        </h3>
+<div class="space-y-1.5 text-[11px]">
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">前端框架</span>
+<span class="font-mono text-slate-800 font-semibold">HTML5 + Tailwind CSS + Vanilla JS</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">地理空間套件</span>
+<span class="font-mono text-slate-800 font-semibold">Leaflet.js + OpenStreetMap</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">後端與資料庫</span>
+<span class="font-mono text-slate-800 font-semibold">Google Sheets + Google Apps Script</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-slate-100">
+<span class="text-slate-500">多媒體與審核</span>
+<span class="font-mono text-slate-800 font-semibold">Google Drive + 人工查核機制</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span class="text-slate-500">部署環境</span>
+<span class="font-mono text-slate-800 font-semibold">GitHub Pages 免費靜態託管</span>
+<!-- 卡片 3: W15 期末實驗規劃說明 (對應本週作業要求 2) -->
+<div class="bg-gradient-to-br from-emerald-50 to-teal-50 p-3.5 rounded-2xl border border-emerald-200 text-xs">
+<div class="text-[11px] font-bold text-emerald-900 mb-1.5 flex items-center justify-between">
+<span><i class="fa-solid fa-flask text-brand-600 mr-1"></i> W15 (12/21-22) 期末實驗規劃說明</span>
+<span class="text-[9px] bg-emerald-200 text-emerald-900 px-1.5 py-0.5 rounded font-bold">本週作業重點</span>
+</div>
+<div class="text-[10px] text-emerald-900/90 leading-relaxed space-y-1.5">
+<p><b>1. 場域實地調查 (W12–W13)：</b>於驚聲大樓、宮燈大道、牧羊草坪收集 15+ 筆資料，實測記錄「午間遮蔭率」與「強勢草本佔地面積」。</p>
+<p><b>2. 校園任務實測 (W14)：</b>招募 15–20 名淡江學生進行兩項情境任務：(A) 利用遮蔭圖層規劃最防曬通勤路線；(B) 使用 AI 相機回報需移除之雜草點位。</p>
+<p><b>3. 成效與治理產出 (W15)：</b>進行學習測驗前後測對比、SUS 系統可用性評估，並彙整《淡江校園綠地遮蔭與植栽維護建議書》。</p>
+<p class="pt-1 border-t border-emerald-200/80 text-emerald-800"><b>小組成員：</b>莊云溱、李莉庭、葉思妤、吳堉昌</p>
+</div>
+</div>
+</div>
+</div></div></div></section></div>
+<!-- APP 底部導覽列 (Bottom Navigation Bar) -->
+<div class="bg-white border-t border-slate-200 px-3 py-2 flex justify-around items-center z-20">
+<button class="nav-item flex flex-col items-center text-brand-600 font-bold transition" data-target="home" onclick="switchTab('home')">
+<i class="fa-solid fa-house text-sm"></i>
+<span class="text-[10px] mt-0.5">首頁</span>
+</button>
+<button class="nav-item flex flex-col items-center text-slate-400 hover:text-brand-600 transition" data-target="map" onclick="switchTab('map')">
+<i class="fa-solid fa-map-location-dot text-sm"></i>
+<span class="text-[10px] mt-0.5">互動地圖</span>
+</button>
+<button class="nav-item flex flex-col items-center text-slate-400 hover:text-brand-600 transition" data-target="guide" onclick="switchTab('guide')">
+<i class="fa-solid fa-book text-sm"></i>
+<span class="text-[10px] mt-0.5">圖鑑</span>
+</button>
+<button class="nav-item flex flex-col items-center text-slate-400 hover:text-brand-600 transition" data-target="ai" onclick="switchTab('ai')">
+<i class="fa-solid fa-camera-retro text-sm text-emerald-600"></i>
+<span class="text-[10px] mt-0.5 font-bold text-emerald-700">AI辨識</span>
+</button>
+<button class="nav-item flex flex-col items-center text-slate-400 hover:text-brand-600 transition" data-target="quiz" onclick="switchTab('quiz')">
+<i class="fa-solid fa-circle-question text-sm"></i>
+<span class="text-[10px] mt-0.5">測驗</span>
+</button>
+<button class="nav-item flex flex-col items-center text-slate-400 hover:text-brand-600 transition" data-target="route" onclick="switchTab('route')">
+<i class="fa-solid fa-compass text-sm"></i>
+<span class="text-[10px] mt-0.5">專題</span>
+</button>
+</div>
+<!-- 彈窗：新增使用者觀察紀錄功能 (功能 1 要求: 人工審核後公開) -->
+<div class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4" id="recordModal">
+<div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-2xl p-4 max-h-[90%] overflow-y-auto">
+<div class="flex items-center justify-between pb-2 border-b border-slate-100">
+<div class="flex items-center gap-1.5">
+<div class="w-6 h-6 rounded-md bg-emerald-100 text-brand-600 flex items-center justify-center text-xs">
+<i class="fa-solid fa-camera"></i>
+</div>
+<h3 class="text-xs font-bold text-slate-800">新增校園植物觀察紀錄</h3>
+</div>
+<button class="text-slate-400 hover:text-slate-600 text-xs p-1" onclick="closeRecordModal()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<!-- 表單內容 -->
+<form class="space-y-2.5 mt-3 text-xs" id="recordForm" onsubmit="submitRecord(event)">
+<div>
+<label class="block text-[11px] font-medium text-slate-700 mb-1">植物名稱（或推測種）</label>
+<input class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none" placeholder="例如：大葉桃花心木、杜鵑..." required="" type="text"/>
+</div>
+<div>
+<label class="block text-[11px] font-medium text-slate-700 mb-1">觀察地點 / 校園區域</label>
+<div class="flex gap-1.5">
+<input class="flex-1 px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none" placeholder="例如：宮燈大道 5 號走廊側" required="" type="text"/>
+<button class="px-2 py-1 bg-emerald-50 text-brand-700 border border-emerald-200 rounded-lg text-[10px] flex items-center gap-1 whitespace-nowrap" onclick="fillMockGps()" type="button">
+<i class="fa-solid fa-location-crosshairs"></i> 自動帶入GPS
+                    </button>
+</div>
+<span class="text-[9px] text-slate-400 mt-0.5 block" id="gpsAutoText">尚未獲取座標</span>
+</div>
+<!-- 新增：環境機能與維護評估欄位 (回應老師回饋) -->
+<div class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+<div>
+<label class="block text-[10px] font-bold text-slate-700 mb-1"><i class="fa-solid fa-umbrella-beach text-sky-600"></i> 樹冠遮蔭程度</label>
+<select class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] bg-white focus:outline-none">
+<option value="high">濃密樹蔭 (可遮陽避暑)</option>
+<option value="mid">局部遮蔭 (樹冠稀疏)</option>
+<option value="none">無遮蔭 (低矮草本/灌木)</option>
+</select>
+</div>
+<div>
+<label class="block text-[10px] font-bold text-slate-700 mb-1"><i class="fa-solid fa-triangle-exclamation text-rose-600"></i> 族群擴張與維護</label>
+<select class="w-full px-2 py-1.5 border border-slate-300 rounded-lg text-[11px] bg-white focus:outline-none">
+<option value="normal">生長正常 (單株/適度)</option>
+<option value="prune">枝葉過密 (建議修剪)</option>
+<option value="remove">強勢蔓延過大 (建議移除)</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-medium text-slate-700 mb-1">上傳植物特徵照片 (花/果/葉/樹幹)</label>
+<div class="border-2 border-dashed border-slate-300 rounded-xl p-3 text-center bg-slate-50 hover:bg-slate-100 cursor-pointer">
+<i class="fa-solid fa-cloud-arrow-up text-brand-600 text-lg mb-1"></i>
+<p class="text-[10px] text-slate-600">點擊拍照或上傳檔案（支援相簿選取）</p>
+<span class="text-[8px] text-slate-400">照片將同步存至 Google Drive / Sheets</span>
+</div>
+</div>
+<div>
+<label class="block text-[11px] font-medium text-slate-700 mb-1">生態特徵備註</label>
+<textarea class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:ring-1 focus:ring-brand-500 focus:outline-none" placeholder="觀察到的物候狀況 (如: 正在落葉、結紅色果實、有蜜蜂聚集...)" rows="2"></textarea>
+</div>
+<!-- 審核提示警告 (符合專案規範：後台人工審核公開) -->
+<div class="bg-amber-50 border border-amber-200 rounded-lg p-2 flex items-start gap-2">
+<i class="fa-solid fa-circle-exclamation text-amber-600 text-xs mt-0.5"></i>
+<p class="text-[10px] text-amber-800 leading-tight">
+<b>審核機制說明：</b>為維護校園植物數位庫正確性，您提交的紀錄將由小組進行人工查證比對，審核通過後即公開共享於地圖！
+                  </p>
+</div>
+<div class="flex gap-2 pt-1">
+<button class="w-1/3 py-2 bg-slate-100 text-slate-700 rounded-lg font-medium" onclick="closeRecordModal()" type="button">取消</button>
+<button class="w-2/3 py-2 bg-brand-500 text-white rounded-lg font-bold hover:bg-brand-600 shadow-sm" type="submit">提交審核</button>
+</div>
+</form>
+</div>
+</div>
+<!-- 彈窗：植物詳細資訊頁 Modal (各模組點選開啟) -->
+<div class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-3" id="detailModal">
+<div class="bg-white w-full max-w-sm rounded-t-3xl sm:rounded-2xl p-4 max-h-[92%] overflow-y-auto">
+<div class="relative mb-2">
+<div class="h-32 bg-gradient-to-r from-emerald-600 to-teal-800 rounded-xl flex items-center justify-center text-white relative overflow-hidden">
+<div class="species-detail" id="detailHeaderIcon"><svg aria-label="榕樹植物特徵插畫" class="species-art" role="img" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><ellipse cx="50" cy="90" fill="#b9d7bc" rx="37" ry="4"></ellipse><g fill="none" stroke="#95765a" stroke-linecap="round"><path d="M48 88L49 53M49 70L29 49M50 65L73 45" stroke-width="9"></path><path d="M23 51V87M33 54L32 86M68 51L69 87M79 49L80 85" stroke-width="2.2"></path><path d="M43 88L49 77 57 88" stroke-width="4"></path></g><path d="M9 48Q4 36 17 29Q18 16 35 18Q46 7 60 17Q77 10 85 26Q99 30 94 46Q99 59 80 61Q66 68 53 60Q39 68 25 61Q8 62 9 48Z" fill="#56896a"></path><g fill="#8db58a"><ellipse cx="28" cy="35" rx="15" ry="10"></ellipse><ellipse cx="52" cy="26" rx="17" ry="10"></ellipse><ellipse cx="76" cy="38" rx="14" ry="10"></ellipse><ellipse cx="48" cy="47" rx="19" ry="10"></ellipse></g><g fill="#c4d8a0"><ellipse cx="23" cy="31" rx="5" ry="2" transform="rotate(-25 23 31)"></ellipse><ellipse cx="55" cy="22" rx="6" ry="2"></ellipse><ellipse cx="77" cy="34" rx="5" ry="2"></ellipse></g></svg></div>
+<div class="absolute bottom-2 left-3">
+<span class="text-[9px] bg-white/20 backdrop-blur-sm text-white px-2 py-0.5 rounded-full" id="detailBadge">喬木 · 桑科</span>
+<h3 class="text-base font-bold text-white" id="detailName">正榕 (榕樹)</h3>
+<p class="text-[10px] text-emerald-100 italic font-mono" id="detailSciName">Ficus microcarpa L. f.</p>
+</div>
+</div>
+<button class="absolute top-2 right-2 w-7 h-7 rounded-full bg-slate-900/50 text-white flex items-center justify-center text-xs" onclick="closePlantDetail()">
+<i class="fa-solid fa-xmark"></i>
+</button>
+</div>
+<div class="space-y-2.5 text-xs">
+<div>
+<h4 class="font-bold text-slate-800 text-[11px] flex items-center gap-1">
+<i class="fa-solid fa-circle-check text-brand-500"></i> 生態特徵與外觀辨識
+                  </h4>
+<p class="text-[11px] text-slate-600 mt-1 leading-relaxed bg-slate-50 p-2 rounded-lg border border-slate-100" id="detailDesc">
+                    常綠大喬木，樹冠繁茂成傘形。具豐富下垂之鬚狀氣生根，接觸土壤後會變粗形成支柱根。隱頭花序著生於枝條，由榕小蜂協助授粉。
+                  </p>
+</div>
+<div class="grid grid-cols-2 gap-2 text-[10px]">
+<div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+<span class="text-slate-400 block">校園分佈位置</span>
+<span class="font-bold text-slate-700" id="detailLocation">宮燈大道、外語大樓周圍</span>
+</div>
+<div class="bg-slate-50 p-2 rounded-lg border border-slate-100">
+<span class="text-slate-400 block">觀賞季節 / 物候</span>
+<span class="font-bold text-slate-700" id="detailSeason">全年常綠、4-8月結果</span>
+</div>
+</div>
+<div>
+<h4 class="font-bold text-slate-800 text-[11px] flex items-center gap-1">
+<i class="fa-solid fa-earth-americas text-brand-500"></i> 環境生態價值 (里山精神)
+                  </h4>
+<p class="text-[10px] text-slate-600 mt-0.5 leading-normal">
+                    提供校園鳥類（白頭翁、五色鳥、綠繡眼）遮蔭、營巢與隱頭果食餌來源，是淡江校園生物多樣性重要基石。
+                  </p>
+</div>
+<div class="pt-2 flex gap-2">
+<button class="flex-1 py-1.5 bg-emerald-50 text-brand-700 rounded-lg font-bold border border-emerald-200 text-xs" onclick="switchTab('map'); closePlantDetail();">
+<i class="fa-solid fa-location-dot"></i> 地圖定位
+                  </button>
+<button class="flex-1 py-1.5 bg-brand-500 text-white rounded-lg font-bold text-xs hover:bg-brand-600" onclick="switchTab('quiz'); closePlantDetail();">
+<i class="fa-solid fa-gamepad"></i> 進入辨識測驗
+                  </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- 右側：系統介面設計圖說明、功能規格書與評量指標 (對應作業要求) -->
+</main>
+<!-- 浮動訊息 Toast -->
+<div class="fixed bottom-6 right-6 bg-slate-900 text-white px-4 py-2.5 rounded-xl text-xs font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 z-50 flex items-center gap-2" id="toastMessage">
+<i class="fa-solid fa-circle-check text-emerald-400"></i>
+<span id="toastText">訊息已更新</span>
+</div>
+<script>
+    // 模組切換邏輯
+    const screenTitles = {
+      home: '1. 系統首頁 - 綠意探索入口與功能導流',
+      map: '2. 校園植物互動地圖 - GPS 定位與觀察通報',
+      guide: '3. 植物數位圖鑑 - 分類檢索與生態特徵庫',
+      ai: '4. AI 智慧拍照辨識 - 視覺特徵比對與深度串聯',
+      quiz: '5. 植物辨識互動測驗 - 選擇題與圖片拖曳配對',
+      route: '6. QR Code 導覽路線 - 實境策展與專案介紹'
+    };
+
+    function switchTab(tabId) {
+      // 隱藏所有螢幕模組
+      document.querySelectorAll('.screen-module').forEach(el => el.classList.add('hidden'));
+      const activeModule = document.getElementById(`module-${tabId}`);
+      if (activeModule) activeModule.classList.remove('hidden');
+
+      // 更新頁面標題
+      document.getElementById('screenScrollable').dataset.active = tabId;
+
+      // 更新頂部導覽列按鈕樣式
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.getAttribute('data-target') === tabId) {
+          btn.className = 'tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition bg-brand-500 text-white font-semibold';
+        } else {
+          btn.className = 'tab-btn px-4 py-1.5 rounded-lg border border-transparent whitespace-nowrap transition hover:bg-slate-100 text-slate-600';
+        }
+      });
+
+      // 更新手機底部 Nav 樣式
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        if (btn.getAttribute('data-target') === tabId) {
+          btn.className = 'nav-item flex flex-col items-center text-brand-600 font-bold transition';
+        } else {
+          btn.className = 'nav-item flex flex-col items-center text-slate-400 hover:text-brand-600 transition';
+        }
+      });
+
+      // 同步高亮右側規格說明卡片
+      document.querySelectorAll('.spec-card').forEach(card => {
+        card.className = 'spec-card p-2.5 rounded-xl border border-slate-200 bg-slate-50';
+      });
+      const activeSpec = document.getElementById(`specCard-${tabId}`);
+      if (activeSpec) {
+        activeSpec.className = 'spec-card p-2.5 rounded-xl border border-emerald-300 bg-emerald-50/70 shadow-xs';
+      }
+
+      // 重置滾動條至頂
+      document.getElementById('screenScrollable').scrollTop = 0;
+    }
+
+    // 地圖互動：選擇標記 (支援遮蔭度與擴張移除建議顯示)
+    function selectMarker(name, loc, category, gps, statusType = 'normal') {
+      const card = document.getElementById('mapInfoCard');
+      document.getElementById('popupTitle').textContent = name;
+      document.getElementById('popupLoc').textContent = loc;
+      document.getElementById('popupBadge').textContent = category;
+      document.getElementById('popupGps').textContent = gps;
+      
+      const iconEl = document.getElementById('popupIcon');
+      const iconBox = document.getElementById('popupIconBox');
+      const badgeEl = document.getElementById('popupBadge');
+      const shadeVal = document.getElementById('popupShadeVal');
+      const actionVal = document.getElementById('popupActionVal');
+
+      if (statusType === 'invasive') {
+        iconEl.innerHTML = speciesArt(name);
+        iconBox.className = 'w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-rose-600 font-bold text-lg';
+        badgeEl.className = 'text-[9px] bg-rose-100 text-rose-800 font-bold px-1.5 py-0.2 rounded';
+        shadeVal.textContent = '無遮蔭 (0%)';
+        actionVal.textContent = '佔地過大，建議割除';
+        actionVal.className = 'font-bold text-rose-700';
+      } else if (statusType === 'shade') {
+        iconEl.innerHTML = speciesArt(name);
+        iconBox.className = 'w-10 h-10 rounded-xl bg-sky-100 flex items-center justify-center text-sky-600 font-bold text-lg';
+        badgeEl.className = 'text-[9px] bg-sky-100 text-sky-800 font-bold px-1.5 py-0.2 rounded';
+        shadeVal.textContent = name.includes('正榕') ? '濃密樹蔭 (90%)' : '中高遮蔭 (75%)';
+        actionVal.textContent = '推薦避暑步行綠廊';
+        actionVal.className = 'font-bold text-sky-700';
+      } else {
+        iconEl.innerHTML = speciesArt(name);
+        iconBox.className = 'w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-brand-600 font-bold text-lg';
+        badgeEl.className = 'text-[9px] bg-emerald-100 text-emerald-800 px-1.5 py-0.2 rounded';
+        shadeVal.textContent = '低矮綠籬 (15%)';
+        actionVal.textContent = '定期修剪維持景觀';
+        actionVal.className = 'font-bold text-emerald-700';
+      }
+
+      card.classList.remove('hidden');
+      card.classList.add('animate-bounce');
+      setTimeout(() => card.classList.remove('animate-bounce'), 500);
+    }
+
+    function filterMapLayer(layerType, btnEl) {
+      document.querySelectorAll('.map-layer-btn').forEach(b => {
+        b.classList.remove('ring-2', 'ring-offset-1', 'ring-brand-500', 'font-bold');
+      });
+      btnEl.classList.add('ring-2', 'ring-offset-1', 'ring-brand-500', 'font-bold');
+
+      if (layerType === 'shade') {
+        selectMarker('正榕 (濃密樹蔭區)', '宮燈大道 12 號亭側', '喬木 · 涼感推薦', 'GPS: 25.1754° N, 121.4502° E', 'shade');
+        showToast('已開啟「高遮蔭涼感路線」圖層，藍色虛線為最佳避暑步道');
+      } else if (layerType === 'invasive') {
+        selectMarker('大花咸豐草 (強勢入侵警戒)', '牧羊草坪西側斜坡 (佔地約18㎡)', '強勢草本 · 建議移除', 'GPS: 25.1745° N, 121.4482° E', 'invasive');
+        showToast('已篩選出 2 處強勢物種過度蔓延點位，可匯出建議清單');
+      } else {
+        showToast('已顯示全部校園調查點位與生態機能指標');
+      }
+    }
+
+    function closeMapPopup() {
+      document.getElementById('mapInfoCard').classList.add('hidden');
+    }
+
+    function locateUserMock() {
+      showToast('已取得 GPS 訊號：淡江大學淡水校園 (誤差 ±3m)');
+    }
+
+    function toggleRouteLine() {
+      showToast('已開啟「淡江校園綠蔭文理散策」導覽路徑導航');
+    }
+
+    // 植物數位圖鑑篩選與搜尋
+    function filterPlants() {
+      const q = document.getElementById('guideSearchInput').value.toLowerCase();
+      document.querySelectorAll('.plant-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(q)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    function setFilter(category, btn) {
+      document.querySelectorAll('.guide-filter-btn').forEach(b => {
+        b.className = 'guide-filter-btn px-3 py-1 rounded-full bg-white border border-slate-200 text-slate-600';
+      });
+      btn.className = 'guide-filter-btn px-3 py-1 rounded-full bg-brand-500 text-white font-medium';
+
+      document.querySelectorAll('.plant-card').forEach(card => {
+        if (category === 'all' || card.getAttribute('data-category').includes(category)) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 植物詳細 Modal
+    const plantDatabase = {
+      '榕樹': {
+        name: '正榕 (榕樹)',
+        sci: 'Ficus microcarpa L. f.',
+        badge: '喬木 · 桑科',
+        icon: 'fa-solid fa-tree',
+        desc: '常綠大喬木，具豐富下垂之鬚狀氣生根，可接觸地面生長為支柱根。隱頭花序著生於枝條，由專屬榕果小蜂共生授粉，為淡江最具地景象徵之代表樹木。',
+        loc: '宮燈大道兩側、牧羊草坪周圍',
+        season: '全年常綠、4-8月結果'
+      },
+      '大葉桃花心木': {
+        name: '大葉桃花心木',
+        sci: 'Swietenia macrophylla King',
+        badge: '喬木 · 楝科',
+        icon: 'fa-solid fa-feather-pointed',
+        desc: '樹高可達20公尺以上。偶數羽狀複葉，春季落葉時整株換紅褐色新葉。木質蒴果長卵形成熟裂開，長有翅膀之種子如竹蜻蜓螺旋下飄，兼具科學教育意義。',
+        loc: '牧羊草坪東南緣、松濤館步道',
+        season: '3-4月落葉換新、秋冬蒴果成熟'
+      },
+      '金露花': {
+        name: '金露花 (臺灣連翹)',
+        sci: 'Duranta erecta L.',
+        badge: '灌木 · 馬鞭草科',
+        icon: 'fa-solid fa-spa',
+        desc: '常綠灌木，分枝多且具刺。總狀花序頂生或腋生，花淡紫色；成熟果實金黃色成串懸垂，故名金露花。耐修剪，在校園廣泛作為安全綠籬。',
+        loc: '福園生態池周邊步道',
+        season: '全年皆能開花結串珠果'
+      },
+      '朱槿': {
+        name: '朱槿 (扶桑花)',
+        sci: 'Hibiscus rosa-sinensis L.',
+        badge: '灌木 · 錦葵科',
+        icon: 'fa-solid fa-flower',
+        desc: '花大色彩艷麗，雄蕊花絲合生成筒狀包圍花柱並伸出花冠外。花蜜豐富，為校園內蜜蜂、蝴蝶等傳粉昆蟲極佳的食源植物。',
+        loc: '工學大樓庭園、紹謨體育館周遭',
+        season: '全年盛開、喜全日照環境'
+      }
+    };
+
+    function openPlantDetail(name) {
+      const data = plantDatabase[name] || plantDatabase['榕樹'];
+      document.getElementById('detailName').textContent = data.name;
+      document.getElementById('detailSciName').textContent = data.sci;
+      document.getElementById('detailBadge').textContent = data.badge;
+      document.getElementById('detailDesc').textContent = data.desc;
+      document.getElementById('detailLocation').textContent = data.loc;
+      document.getElementById('detailSeason').textContent = data.season;
+      document.getElementById('detailHeaderIcon').innerHTML = speciesArt(data.name);
+
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function closePlantDetail() {
+      document.getElementById('detailModal').classList.add('hidden');
+    }
+
+    // AI 拍照辨識邏輯
+    let currentIdentifiedPlant = '大葉桃花心木';
+
+    function triggerAiScan(type) {
+      const previewBox = document.getElementById('aiPlaceholder');
+      const scanLine = document.getElementById('scanLine');
+      const loading = document.getElementById('aiLoading');
+      const resultCard = document.getElementById('aiResultCard');
+
+      resultCard.classList.add('hidden');
+      loading.classList.remove('hidden');
+      scanLine.classList.remove('hidden');
+
+      if (type === 'banyan') {
+        currentIdentifiedPlant = '榕樹';
+        previewBox.innerHTML = `
+          <div class="w-16 h-16 rounded-2xl bg-emerald-700/60 mx-auto flex items-center justify-center mb-1 text-emerald-200 text-3xl border border-emerald-400">
+            ${speciesArt('榕樹')}
+          </div>
+          <span class="text-[10px] bg-slate-900/80 px-2 py-0.5 rounded text-emerald-300">已截取宮燈大道老榕樹影像</span>
+        `;
+      } else {
+        currentIdentifiedPlant = '大葉桃花心木';
+        previewBox.innerHTML = `
+          <div class="w-16 h-16 rounded-2xl bg-amber-700/60 mx-auto flex items-center justify-center mb-1 text-amber-200 text-3xl border border-amber-400">
+            ${speciesArt('大葉桃花心木')}
+          </div>
+          <span class="text-[10px] bg-slate-900/80 px-2 py-0.5 rounded text-amber-300">已截取牧羊草坪桃花心木影像</span>
+        `;
+      }
+
+      setTimeout(() => {
+        loading.classList.add('hidden');
+        scanLine.classList.add('hidden');
+        resultCard.classList.remove('hidden');
+
+        if (currentIdentifiedPlant === '榕樹') {
+          document.getElementById('aiResultName').textContent = '正榕 (榕樹)';
+          document.getElementById('aiResultSci').textContent = 'Ficus microcarpa L. f.';
+          document.getElementById('aiResultBadge').textContent = '高置信度 (98%)';
+          document.getElementById('aiResultIcon').innerHTML = speciesArt('榕樹');
+          document.getElementById('aiResultFeature').textContent = 'AI 偵測到明顯的下垂鬚狀氣生根、隱頭果與互生革質厚葉，判定為淡江宮燈大道代表種「正榕」。';
+        } else {
+          document.getElementById('aiResultName').textContent = '大葉桃花心木';
+          document.getElementById('aiResultSci').textContent = 'Swietenia macrophylla King';
+          document.getElementById('aiResultBadge').textContent = '高置信度 (96%)';
+          document.getElementById('aiResultIcon').innerHTML = speciesArt('大葉桃花心木');
+          document.getElementById('aiResultFeature').textContent = 'AI 比對到偶數羽狀複葉、斜卵形小葉與深褐色木質樹皮，高度吻合牧羊草坪旁之大葉桃花心木。';
+        }
+
+        showToast('AI 植物辨識完成！可點擊查看圖鑑或通報地圖');
+      }, 1000);
+    }
+
+    function handleImageUpload(event) {
+      if (event.target.files && event.target.files[0]) {
+        showToast('相片已成功載入，開始進行多模態 AI 辨識...');
+        triggerAiScan('mahogany');
+      }
+    }
+
+    function openPlantFromAi() {
+      switchTab('guide');
+      openPlantDetail(currentIdentifiedPlant);
+    }
+
+    function reportFromAi() {
+      switchTab('map');
+      openRecordModal();
+      const nameInput = document.querySelector('#recordForm input[type="text"]');
+      if (nameInput) nameInput.value = currentIdentifiedPlant;
+      fillMockGps();
+      showToast('已將 AI 辨識結果與 GPS 座標自動帶入觀察回報表單！');
+    }
+
+    // 觀察紀錄 Modal
+    function openRecordModal() {
+      document.getElementById('recordModal').classList.remove('hidden');
+    }
+    function closeRecordModal() {
+      document.getElementById('recordModal').classList.add('hidden');
+    }
+    function fillMockGps() {
+      document.getElementById('gpsAutoText').innerHTML = '<span class="text-emerald-700 font-bold"><i class="fa-solid fa-check"></i> GPS已鎖定：25.17512° N, 121.44985° E</span>';
+      showToast('已自 GPS 感測器擷取即時校園座標');
+    }
+    function submitRecord(e) {
+      e.preventDefault();
+      closeRecordModal();
+      showToast('紀錄已送出！經小組人工審核確認後將發布於地圖');
+      document.getElementById('recordForm').reset();
+      document.getElementById('gpsAutoText').textContent = '尚未獲取座標';
+    }
+
+    // 測驗功能：單選題
+    let currentScore = 0;
+    function answerChoice(button, isCorrect) {
+      const feedback = document.getElementById('choiceFeedback');
+      const allButtons = document.querySelectorAll('#choiceOptions button');
+      
+      allButtons.forEach(b => {
+        b.disabled = true;
+        b.classList.remove('border-slate-200', 'hover:bg-slate-50');
+      });
+
+      if (isCorrect) {
+        button.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-800');
+        button.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600';
+        currentScore = 50;
+        document.getElementById('quizScore').textContent = currentScore;
+        feedback.className = 'mt-3 p-2.5 rounded-xl text-xs bg-emerald-100 text-emerald-800 border border-emerald-300 block';
+        feedback.innerHTML = '<b>回答正確！</b> 正榕的氣生根能吸收空氣中水分，入地後支撐沉重樹枝，形成淡江宮燈教室旁壯麗的綠蔭隧道。';
+      } else {
+        button.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-800');
+        button.querySelector('i').className = 'fa-solid fa-circle-xmark text-rose-500';
+        feedback.className = 'mt-3 p-2.5 rounded-xl text-xs bg-rose-100 text-rose-800 border border-rose-300 block';
+        feedback.innerHTML = '<b>再想想看！</b> 提示：正榕是淡江宮燈大道上最知名的老樹種，具備長長如鬍鬚的氣生根。';
+      }
+    }
+
+    // 測驗題型切換 (選擇題 vs 拖曳題)
+    function switchQuizType(type) {
+      const choiceBtn = document.getElementById('tabChoiceBtn');
+      const dragBtn = document.getElementById('tabDragBtn');
+      const choiceBox = document.getElementById('quizChoiceContainer');
+      const dragBox = document.getElementById('quizDragContainer');
+
+      if (type === 'drag') {
+        dragBtn.className = 'flex-1 py-1.5 rounded-lg bg-white font-bold text-slate-800 shadow-xs';
+        choiceBtn.className = 'flex-1 py-1.5 rounded-lg text-slate-600 font-medium';
+        choiceBox.classList.add('hidden');
+        dragBox.classList.remove('hidden');
+      } else {
+        choiceBtn.className = 'flex-1 py-1.5 rounded-lg bg-white font-bold text-slate-800 shadow-xs';
+        dragBtn.className = 'flex-1 py-1.5 rounded-lg text-slate-600 font-medium';
+        dragBox.classList.add('hidden');
+        choiceBox.classList.remove('hidden');
+      }
+    }
+
+    // 拖曳互動 API
+    function drag(ev) {
+      ev.dataTransfer.setData("text", ev.target.id);
+    }
+    function allowDrop(ev) {
+      ev.preventDefault();
+    }
+    function drop(ev, desc) {
+      ev.preventDefault();
+      const id = ev.dataTransfer.getData("text");
+      const element = document.getElementById(id);
+      
+      let dropTarget = ev.currentTarget.querySelector('.slot-content');
+      if (dropTarget) {
+        dropTarget.innerHTML = '';
+        dropTarget.appendChild(element);
+        checkDragSuccess();
+      }
+    }
+    // 手機觸控快選替代方案 (點擊直接分配)
+    function quickAssign(tokenEl, targetSlotId) {
+      const slot = document.getElementById(targetSlotId).querySelector('.slot-content');
+      slot.innerHTML = '';
+      slot.appendChild(tokenEl);
+      checkDragSuccess();
+    }
+
+    function checkDragSuccess() {
+      const slotWind = document.getElementById('slot-wind').querySelector('#token-mahogany');
+      const slotBerry = document.getElementById('slot-berry').querySelector('#token-duranta');
+      
+      if (slotWind && slotBerry) {
+        document.getElementById('dragFeedback').classList.remove('hidden');
+        currentScore = 100;
+        document.getElementById('quizScore').textContent = currentScore;
+        showToast('太棒了！圖片拖曳題配對成功，獲得 100 分！');
+      }
+    }
+
+    // 浮動通知 Toast
+    function showToast(message) {
+      const toast = document.getElementById('toastMessage');
+      document.getElementById('toastText').textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+  </script>
+<dialog id="campusPermissionDialog" style="width:min(420px,calc(100% - 32px));border:1px solid #c6e1df;border-radius:22px;padding:24px;color:#315e70;background:#fff;box-shadow:0 20px 70px #23485440;margin:auto;position:fixed;inset:0">
+<h2 style="font-size:19px;font-weight:700;margin-bottom:10px">允許使用目前位置？</h2>
+<p style="font-size:14px;line-height:1.7;margin-bottom:18px">使用裝置定位，在校園地圖顯示你的位置與誤差範圍。你可以只取得一次座標，不必持續追蹤。瀏覽器可能另外詢問授權。</p>
+<div style="display:grid;gap:10px"><button type="button" style="background:#367c89;color:white;padding:12px;border-radius:12px;font-weight:700" onclick="campusStartGPS('once')">僅定位一次</button><button type="button" style="background:#e1f1ef;padding:12px;border-radius:12px" onclick="campusStartGPS('watch')">開啟持續定位</button><button type="button" style="padding:10px;border:1px solid #c6e1df;border-radius:12px" onclick="campusStopGPS();document.getElementById('campusPermissionDialog').close()">暫不開啟／停止定位</button></div>
+</dialog>
+<script>
+let campusFollow=true,campusAutoAttempt=false,campusPending=false,campusFallbackCenter=null;
+let campusFallback=false,campusFallbackZoom=1,campusFallbackFlat=false,campusOnlineReady=false,campusBackupTried=false;
+let campusMap=null,campusGeo=null,campusMarkers=[],campusLayer='all',campusQuery='',campusLastFix=null,campusWatch=null,campusGPSMarker=null;
+const campusCenter=[121.447975,25.174515]; // campus vicinity, Wikimedia Commons camera location, not a survey point
+const campusPlants=[['正榕 (濃密樹蔭區)','宮燈大道 12 號亭側','喬木',121.4502,25.1754,'shade','#287f9c','1'],['大葉桃花心木','牧羊草坪東南緣','喬木',121.4489,25.1748,'shade','#b98143','2'],['大花咸豐草 (強勢入侵警戒)','牧羊草坪西側斜坡','強勢草本',121.4482,25.1745,'invasive','#d45b72','!'],['金露花','福園庭園步道旁','灌木',121.4497,25.1739,'normal','#977ab5','3']];
+function campusStatus(t){document.getElementById('campusMapStatus').textContent=t;}
+function campusFixStatus(p){const c=p.coords;campusStatus(`${campusWatch===null?'最後取得位置':'即時位置'}｜精度約 ${Math.round(c.accuracy)} 公尺${c.accuracy>30?'（訊號較弱）':''}｜${c.latitude.toFixed(5)}, ${c.longitude.toFixed(5)}`);}
+function campusReceiveFix(p){campusLastFix=p;if(campusFollow){campusFallbackCenter=[p.coords.longitude,p.coords.latitude];if(campusMap)campusMap.jumpTo({center:campusFallbackCenter,zoom:Math.max(campusMap.getZoom(),17)});}campusDrawFix(p);campusFixStatus(p);}
+function campusStopGPS(){if(campusWatch!==null){navigator.geolocation.clearWatch(campusWatch);campusWatch=null;}campusPending=false;campusGPSGeneration++;campusFollow=false;campusStatus(campusLastFix?'已停止追蹤｜顯示最後一次定位（非即時）':'未開啟定位');}
+let campusGPSGeneration=0;
+function campusAskGPS(){const d=document.getElementById('campusPermissionDialog');if(!d.open)d.showModal();}
+function campusStartGPS(mode='once'){
+ const d=document.getElementById('campusPermissionDialog');if(d.open)d.close();
+ campusStopGPS();campusFollow=true;const generation=campusGPSGeneration;
+ const policy=document.permissionsPolicy||document.featurePolicy;
+ if(policy&&policy.allowsFeature&&!policy.allowsFeature('geolocation')){campusStatus('嵌入頁面未開放定位權限，請使用獨立 HTTPS 網頁。');return;}
+ if(!navigator.geolocation||!window.isSecureContext){campusStatus('定位需要 HTTPS 與裝置定位服務。');return;}
+ campusPending=true;campusStatus('請在瀏覽器的定位提示中選擇允許（如有僅此次選項即可選取）…');
+ const ok=p=>{if(generation!==campusGPSGeneration)return;campusPending=false;campusReceiveFix(p);if(mode==='once')campusStatus('單次定位完成｜精度約 '+Math.round(p.coords.accuracy)+' 公尺｜不再持續追蹤');};
+ const fail=e=>{if(generation!==campusGPSGeneration)return;campusStopGPS();campusStatus(e.code===1?'未取得定位權限：請至瀏覽器網址列的網站設定允許位置，再按定位。若 Google Sites 禁止嵌入定位，請獨立開啟 HTTPS 網頁。':e.code===2?'無法取得位置，請開啟裝置定位服務。':'定位逾時，請到戶外再試。');};
+ const opts={enableHighAccuracy:true,maximumAge:0,timeout:25000};
+ try{if(mode==='once')navigator.geolocation.getCurrentPosition(ok,fail,opts);else campusWatch=navigator.geolocation.watchPosition(ok,fail,opts);}catch(e){fail({code:1});}
+}
+function campusEnter(){campusInit();if(!campusAutoAttempt){campusAutoAttempt=true;campusAskGPS();}}
+
+function campusInit(){if(campusFallback)return;if(campusMap){campusMap.resize();return;}if(!window.maplibregl){campusOffline();return;}
+try{campusMap=new maplibregl.Map({container:'campusRealMap',style:'https://tiles.openfreemap.org/styles/liberty',center:campusCenter,zoom:17.3,pitch:55,bearing:-22,maxPitch:70,antialias:true});}catch(e){campusOffline();return;}
+campusMap.on('dragstart',()=>{campusFollow=false;});campusMap.on('style.load',()=>{if(campusLastFix){campusDrawFix(campusLastFix);campusFixStatus(campusLastFix);}});
+campusMap.addControl(new maplibregl.NavigationControl({visualizePitch:true}),'top-right');campusMap.addControl(new maplibregl.ScaleControl({unit:'metric'}),'bottom-left');
+campusMap.on('load',()=>{campusOnlineReady=true;try{const style=campusMap.getStyle();const buildings=style.layers.filter(l=>l['source-layer']==='building');if(!buildings.some(l=>l.type==='fill-extrusion')){const source=buildings[0]?.source||Object.keys(style.sources).find(k=>style.sources[k].type==='vector');if(source){campusMap.addLayer({id:'campus-buildings-3d',type:'fill-extrusion',source,'source-layer':'building',minzoom:15,paint:{'fill-extrusion-color':'#b5cbc9','fill-extrusion-height':['coalesce',['get','render_height'],['get','height'],8],'fill-extrusion-base':['coalesce',['get','render_min_height'],0],'fill-extrusion-opacity':0.88}},style.layers.find(l=>l.type==='symbol')?.id);}}}catch(e){console.warn(e);}
+ campusPlants.forEach(p=>{const el=document.createElement('button');el.className='campus-pin';el.style.background=p[6];el.innerHTML=speciesArt(p[0]);el.dataset.warning=String(p[5]==='invasive');el.title=p[0]+'（示意座標）';el.setAttribute('aria-label',el.title);el.onclick=()=>selectMarker(p[0],p[1]+'（未實測）',p[2],`示意座標：${p[4]}, ${p[3]}`,p[5]);const marker=new maplibregl.Marker({element:el}).setLngLat([p[3],p[4]]).addTo(campusMap);campusMarkers.push({marker,el,p});});campusApplyFilter();campusStatus('淡江大學淡水校園｜3D 建築・拖曳旋轉・GPS 待定位');if(campusLastFix){campusDrawFix(campusLastFix);campusFixStatus(campusLastFix);}});
+campusMap.on('error',()=>{if(!campusOnlineReady)campusStatus('線上圖資載入異常，正在準備備援…');});setTimeout(()=>{if(!campusOnlineReady||!campusMap||!campusMap.areTilesLoaded())campusRaster();},9000);new ResizeObserver(()=>{if(campusMap)campusMap.resize()}).observe(document.getElementById('campusRealMap'));}
+function campusApplyFilter(){if(campusFallback){campusRenderOffline();return;}campusMarkers.forEach(({el,p})=>{el.style.display=((campusLayer==='all'||p[5]===campusLayer||(campusLayer==='tree'&&p[2]==='喬木'))&&p.join(' ').includes(campusQuery))?'':'none';});}
+function campusFilterSearch(v){campusQuery=v.trim();campusApplyFilter();}
+filterMapLayer=function(t,b){campusLayer=t;document.querySelectorAll('.map-layer-btn').forEach(x=>x.classList.remove('ring-2','ring-brand-500'));b.classList.add('ring-2','ring-brand-500');campusApplyFilter();closeMapPopup();};
+function campusReset(){campusFollow=false;campusFallbackCenter=null;if(campusFallback){campusFallbackZoom=1;campusRenderOffline();return;}if(campusMap)campusMap.easeTo({center:campusCenter,zoom:17.3,pitch:55,bearing:-22});}
+function campusTilt(){if(campusFallback||campusBackupTried){showToast('備援地圖僅支援 2D');return;}if(!campusMap)return;const flat=campusMap.getPitch()>10;campusMap.easeTo({pitch:flat?0:55,bearing:flat?0:-22});document.getElementById('campusTiltButton').textContent=flat?'3D':'2D';}
+function campusDrawFix(pos){if(campusFallback){campusRenderOffline();return;}if(!campusMap)return;const c=pos.coords;const ll=[c.longitude,c.latitude];if(!campusGPSMarker){const el=document.createElement('div');el.style.cssText='width:22px;height:22px;background:#287bbd;border:3px solid white;border-radius:50%;box-shadow:0 0 0 4px #287bbd66;z-index:10';el.title='我的目前位置';campusGPSMarker=new maplibregl.Marker({element:el}).setLngLat(ll).addTo(campusMap);}else campusGPSMarker.setLngLat(ll);if(!campusMap.isStyleLoaded())return;const ring=[];for(let i=0;i<=64;i++){let a=i*Math.PI/32;ring.push([ll[0]+c.accuracy*Math.cos(a)/(111320*Math.cos(ll[1]*Math.PI/180)),ll[1]+c.accuracy*Math.sin(a)/110540]);}const data={type:'Feature',geometry:{type:'Polygon',coordinates:[ring]}};if(campusMap.getSource('gps-accuracy'))campusMap.getSource('gps-accuracy').setData(data);else{campusMap.addSource('gps-accuracy',{type:'geojson',data});campusMap.addLayer({id:'gps-accuracy',type:'fill',source:'gps-accuracy',paint:{'fill-color':'#388cce','fill-opacity':0.15,'fill-outline-color':'#388cce'}});}if(!campusGPSMarker){const el=document.createElement('div');el.style.cssText='width:18px;height:18px;background:#287bbd;border:3px solid white;border-radius:50%;box-shadow:0 0 0 2px #287bbd66';campusGPSMarker=new maplibregl.Marker({element:el}).setLngLat(ll).addTo(campusMap);}else campusGPSMarker.setLngLat(ll);}
+function campusGetFix(callback,fail){if(!navigator.geolocation||!window.isSecureContext){fail('定位需要 HTTPS 或受信任的本機環境，並允許位置權限。');return;}navigator.geolocation.getCurrentPosition(callback,e=>fail(e.code===1?'未取得位置權限':e.code===2?'無法取得定位訊號':'定位逾時，請至戶外重試'),{enableHighAccuracy:true,maximumAge:0,timeout:20000});}
+locateUserMock=function(){campusInit();campusAskGPS();};
+fillMockGps=function(){const el=document.getElementById('gpsAutoText');el.textContent='正在取得裝置座標…';campusGetFix(p=>{campusLastFix=p;el.textContent=`${p.coords.latitude.toFixed(6)}° N, ${p.coords.longitude.toFixed(6)}° E｜回報精度約 ${Math.round(p.coords.accuracy)} m`;},t=>el.textContent=t);};
+toggleRouteLine=function(){showToast('遮蔭路線尚無實測資料，暫不提供導航。');};
+
+function campusRaster(){
+ if(campusFallback||campusBackupTried)return;campusBackupTried=true;
+ if(!campusMap){campusOffline();return;}
+ campusStatus('切換至 OpenStreetMap 2D 備援圖資…');
+ try{campusMap.setStyle({version:8,sources:{osm:{type:'raster',tiles:['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],tileSize:256,attribution:'© OpenStreetMap contributors'}},layers:[{id:'osm',type:'raster',source:'osm'}]});campusMap.easeTo({pitch:0,bearing:0});document.getElementById('campusTiltButton').textContent='2D';campusMap.once('style.load',()=>{if(!campusMap)return;if(!campusMarkers.length){campusPlants.forEach(p=>{const el=document.createElement('button');el.className='campus-pin';el.style.background=p[6];el.innerHTML=speciesArt(p[0]);el.dataset.warning=String(p[5]==='invasive');el.title=p[0]+'（示意座標）';el.onclick=()=>selectMarker(p[0],p[1]+'（未實測）',p[2],`示意座標：${p[4]}, ${p[3]}`,p[5]);const marker=new maplibregl.Marker({element:el}).setLngLat([p[3],p[4]]).addTo(campusMap);campusMarkers.push({marker,el,p});});}campusApplyFilter();});campusMap.on('error',()=>{if(campusBackupTried&&!campusFallback)campusOffline();});campusMap.once('idle',()=>{if(!campusFallback){if(campusLastFix){campusDrawFix(campusLastFix);campusFixStatus(campusLastFix);}else campusStatus('OpenStreetMap 2D 備援｜植物座標未實測');}});setTimeout(()=>{if(!campusFallback&&(!campusMap||!campusMap.areTilesLoaded()||!campusMap.isStyleLoaded()))campusOffline();},9000);}catch(e){campusOffline();}
+}
+function campusOffline(){if(campusFallback)return;campusFallback=true;if(campusMap){try{campusMap.remove()}catch(e){}campusMap=null;campusGPSMarker=null;}campusRenderOffline();if(campusLastFix)campusFixStatus(campusLastFix);else campusStatus('離線備援：植物示意位置，非實測校園建築圖資');}
+function campusRenderOffline(){
+ const host=document.getElementById('campusRealMap');const w=600,h=510;const project=(lon,lat)=>[300+(lon-(campusFallbackCenter||campusCenter)[0])*115000*campusFallbackZoom,255-(lat-(campusFallbackCenter||campusCenter)[1])*127000*campusFallbackZoom];
+ let marks='';campusPlants.forEach((p,i)=>{if(!((campusLayer==='all'||p[5]===campusLayer||(campusLayer==='tree'&&p[2]==='喬木'))&&p.join(' ').includes(campusQuery)))return;const [x,y]=project(p[3],p[4]);marks+=`<g role="button" tabindex="0" onclick="campusOfflineSelect(${i})" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="13" fill="${p[6]}" stroke="white" stroke-width="3"/><g transform="translate(${x-11},${y-11}) scale(.22)">${speciesArt(p[0]).replace(/<svg[^>]*>/,'').replace(/<\/svg>/,'')}</g>${p[5]==='invasive'?`<text x="${x+12}" y="${y-10}" fill="#b91c3c" font-weight="bold">!</text>`:''}<text x="${x}" y="${y+25}" text-anchor="middle" font-size="10" fill="#315e70">${p[0].split(' (')[0]}</text></g>`});
+ let gps='';if(campusLastFix){let c=campusLastFix.coords,[x,y]=project(c.longitude,c.latitude);if(x>=0&&x<=w&&y>=0&&y<=h)gps=`<circle cx="${x}" cy="${y}" r="${c.accuracy*1.14*campusFallbackZoom}" fill="#4c9cd0" fill-opacity=".15" stroke="#4c9cd0"/><circle cx="${x}" cy="${y}" r="7" fill="#287bbd" stroke="white" stroke-width="3"/>`;}
+ host.innerHTML=`<svg viewBox="0 0 600 510" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="offlineGrid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#cdded8" stroke-width="1"/></pattern></defs><rect width="600" height="510" fill="#e9f3ee"/><rect width="600" height="510" fill="url(#offlineGrid)"/><text x="300" y="95" text-anchor="middle" fill="#496b70" font-size="17">校園植物位置示意</text><text x="300" y="117" text-anchor="middle" fill="#657e80" font-size="11">真實底圖暫時無法連線，未繪製虛構建築</text>${gps}${marks}</svg><div style="position:absolute;right:10px;top:48px;display:flex;gap:4px"><button class="campus-map-control" onclick="campusFallbackZoom=Math.min(2,campusFallbackZoom*1.25);campusRenderOffline()">＋</button><button class="campus-map-control" onclick="campusFallbackZoom=Math.max(.5,campusFallbackZoom/1.25);campusRenderOffline()">－</button></div><button class="campus-map-control" style="position:absolute;left:12px;bottom:55px" onclick="location.reload()">重新載入線上地圖</button>`;
+}
+function campusOfflineSelect(i){const p=campusPlants[i];selectMarker(p[0],p[1]+'（未實測）',p[2],`示意座標：${p[4]}, ${p[3]}`,p[5]);}
+
+const campusObserver=new MutationObserver(()=>{if(!document.getElementById('module-map').classList.contains('hidden'))requestAnimationFrame(campusEnter);});campusObserver.observe(document.getElementById('module-map'),{attributes:true,attributeFilter:['class']});if(!document.getElementById('module-map').classList.contains('hidden'))campusEnter();
+</script><style>#campusPermissionDialog::backdrop{background:#24485455;backdrop-filter:blur(3px)}</style><script>window.addEventListener('pagehide',()=>{if(campusWatch!==null)navigator.geolocation.clearWatch(campusWatch);});</script></body>
+</html>
